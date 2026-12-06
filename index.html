@@ -804,16 +804,22 @@
     .more .section-label { color: var(--clay); }
     .more-intro { margin-top: 14px; color: var(--light-sage); max-width: 620px; }
     .more-sub { font-family: var(--sans); font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--light-sage); margin: 44px 0 16px; }
-    .side-grid { display: grid; grid-template-columns: 2.2fr 1fr; gap: 16px; }
-    .side-body { flex: 1; min-width: 0; }
-    .side-video { flex: 0 0 210px; }
-    .side-video video { display: block; width: 210px; aspect-ratio: 9 / 16; border-radius: 22px; background: #2F3833; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); object-fit: cover; }
-    .side-card { display: flex; gap: 20px; align-items: flex-start; background: var(--offwhite); color: var(--charcoal); border-radius: 20px; padding: 24px; box-shadow: 0 24px 50px -30px rgba(0,0,0,.6); }
-    .side-ic { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--deep-sage); color: var(--clay); }
-    .side-ic svg { width: 30px; height: 30px; }
-    .side-tags { display: flex; gap: 6px; }
+    .side-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: start; }
+    .side-group { grid-column: 1 / -1; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--light-sage); opacity: .85; margin: 14px 0 -2px; }
+    .side-group:first-child { margin-top: 0; }
+    .side-head { display: flex; gap: 12px; align-items: center; }
+    .side-head h4 { margin-top: 0 !important; line-height: 1.15; }
+    .side-video { margin-top: 12px; }
+    .side-video video { display: block; width: min(210px, 100%); aspect-ratio: 9 / 16; border-radius: 22px; background: #2F3833; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); object-fit: cover; }
+    .side-card { display: flex; flex-direction: column; gap: 0; background: var(--offwhite); color: var(--charcoal); border-radius: 20px; padding: 20px; box-shadow: 0 24px 50px -30px rgba(0,0,0,.6); min-width: 0; }
+    .side-ic { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--deep-sage); color: var(--clay); }
+    .side-ic svg { width: 25px; height: 25px; }
+    .side-short { margin-top: 12px !important; }
+    .dl-how { font-weight: 700; margin-top: 14px !important; }
+    .side-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
+    .side-tags .chip { font-size: .64rem; padding: 2px 8px; }
     .side-tags .chip { margin: 0; }
-    .side-card h4, .soon-card h4, .side-next h4 { font-family: var(--serif); font-size: 1.3rem; color: var(--charcoal); margin-top: 6px; }
+    .side-card h4, .soon-card h4, .side-next h4 { font-family: var(--serif); font-size: 1.22rem; color: var(--charcoal); margin-top: 6px; }
     .side-card p { color: var(--graphite); margin-top: 6px; font-size: .97rem; }
     .side-btn { margin-top: 16px; font-size: .9rem; padding: 10px 18px; background: var(--clay); color: var(--charcoal); }
     .dl-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; }
@@ -828,7 +834,7 @@
     [data-theme="dark"] .dl-meta, [data-theme="dark"] .dl-help { color: var(--soft); }
     [data-theme="dark"] .dl-help summary { color: var(--amber); }
     .side-btn.is-soon { background: transparent; color: var(--graphite); box-shadow: inset 0 0 0 1.5px #D9D2C6; cursor: default; transform: none !important; }
-    .side-next { align-items: center; background: transparent; box-shadow: none; border: 2px dashed rgba(243,238,230,.35); }
+    .side-next { flex-direction: row; gap: 14px; align-items: center; background: transparent; box-shadow: none; border: 2px dashed rgba(243,238,230,.35); }
     .side-next h4 { color: var(--offwhite) !important; } .side-next p { color: var(--light-sage) !important; }
     .side-next .slot-plus { background: rgba(243,238,230,.1); color: var(--clay); margin: 0; }
     .side-next p { margin-top: 2px; }
@@ -845,8 +851,10 @@
     @keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
     .soon-tag { position: absolute; top: 16px; right: 16px; font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--clay); color: var(--charcoal); }
     .grown { margin-top: 28px; font-size: .88rem; color: var(--light-sage); }
-    @media (max-width: 900px) { .soon-grid { grid-template-columns: 1fr 1fr; } .side-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 560px) { .side-video { flex-basis: auto; align-self: center; } .side-video video { width: min(260px, 70vw); } .more::before { top: 18px; right: 16px; } .soon-grid { grid-template-columns: 1fr; } .side-card { flex-direction: column; } .more-sub { text-align: center; } .more-intro, .grown { text-align: center; margin-left: auto; margin-right: auto; } }
+    @media (max-width: 1000px) { .side-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 900px) { .soon-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 620px) { .side-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .more::before { top: 18px; right: 16px; } .soon-grid { grid-template-columns: 1fr; } .more-sub { text-align: center; } .more-intro, .grown { text-align: center; margin-left: auto; margin-right: auto; } }
     [data-theme="dark"] .more { background-color: #233029; background-image: radial-gradient(rgba(226,232,220,.10) 1.2px, transparent 1.4px), radial-gradient(70% 60% at 85% 0%, rgba(212,145,63,.12), transparent 70%), linear-gradient(170deg, #2B3A31 0%, #223029 60%, #1D2822 100%); }
     [data-theme="dark"] .side-card:not(.side-next) { background: var(--surf); color: var(--ink); }
     [data-theme="dark"] .side-card:not(.side-next) h4 { color: var(--ink); } [data-theme="dark"] .side-card:not(.side-next) p { color: var(--soft); }
@@ -1169,176 +1177,233 @@
 
         <h3 class="more-sub">Side Projects</h3>
         <div class="side-grid">
+          <p class="side-group">Kopf und Körper</p>
           <article class="side-card reveal">
-            <div class="side-ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 15l2-2.5 2 1.5 2.5-3.5"/><path d="M11 18.5h2"/></svg>
-            </div>
-            <div class="side-body">
-              <div class="side-tags"><span class="chip">Android</span><span class="chip">Widget</span></div>
-              <h4>Geldfluss im Blick</h4>
-              <p>Ein kleines Android-Widget, entstanden aus eigenem Bedarf: damit ich immer weiß, wo ich finanziell gerade stehe, auch wenn Geld zwischen Konten wandert und Abbuchungen erst später kommen.</p>
-              <div class="dl-row">
-                <a class="btn side-btn" id="app-dl" onclick="window.mauTrack('APK heruntergeladen', { version: this.dataset.version || '2.2' })" href="downloads/geldfluss-im-blick-2.2.apk" download type="application/vnd.android.package-archive"><span aria-hidden="true">⬇</span> <span>APK herunterladen</span></a>
-                <span class="dl-meta" id="app-meta">Version 2.2 · 24,8 MB · ab Android 14</span>
+            <div class="side-head">
+              <div class="side-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1-8.2 5.3"/><path d="M7.5 13c1.2-3 2.6-3 4.5-.5s3.3 2.5 4.5-1"/></svg>
               </div>
-              <details class="dl-help">
-                <summary>So installierst du die App</summary>
+              <div>
+                <h4>Kopfsache</h4>
+                <div class="side-tags"><span class="chip">Android</span><span class="chip">Widget</span><span class="chip">KI</span></div>
+              </div>
+            </div>
+            <p class="side-short">Stimmung, Tagebuch und Werkzeuge für schwere Tage an einem Ort.</p>
+            <div class="dl-row">
+              <a class="btn side-btn" id="ks-dl" onclick="window.mauTrack('APK heruntergeladen', { app: 'kopfsache', version: this.dataset.version || '0.1' })" href="https://github.com/mauetobias/mau-e/releases" download type="application/vnd.android.package-archive"><span aria-hidden="true">⬇</span> <span>APK herunterladen</span></a>
+              <span class="dl-meta" id="ks-meta">Version 0.1 · ab Android 9 · frühe Version</span>
+            </div>
+            <details class="dl-help">
+              <summary>Details und Installation</summary>
+              <p>Der fehlende Baustein neben Sport und Essen: ein Ort für alles, was im Kopf passiert. Die Stimmung trage ich mit einem Tipp ein, auch direkt im Widget. Abends fragt die App, was mich an dem Tag berührt hat, und zeigt mit der Zeit, welche Werte mir wichtig sind. Gedanken kann ich einfach erzählen oder diktieren, daraus werden Stichpunkte fürs Tagebuch. Dazu kommen ein Werkzeugkoffer für schwere Tage, eigene Frühwarnzeichen und ein Verlauf, der zeigt, was guttut. Beim Einrichten wählt jeder seine eigenen Themen, von Stress bis einfach Selbstfürsorge.</p>
+              <p class="dl-how">So installierst du die App</p>
                 <ol>
-                  <li>APK auf dem Android-Handy herunterladen und antippen.</li>
-                  <li>Android fragt einmal, ob Apps aus dieser Quelle installiert werden dürfen. Das ist bei Apps außerhalb des Play Stores normal.</li>
-                  <li>Widget auf dem Homescreen hinzufügen und loslegen.</li>
+                <li>APK auf dem Android-Handy herunterladen und antippen, Installation aus dieser Quelle einmal erlauben.</li>
+                <li>Beim Einrichten die eigenen Themen wählen und die abendliche Erinnerung einschalten.</li>
+                <li>Das Widget „Kopfsache: Stimmung“ auf den Homescreen ziehen.</li>
                 </ol>
-                <p>Deine Buchungen bleiben auf deinem Handy und werden nirgendwohin gesendet. Online geht die App nur, um die Wechselkurse der EZB abzurufen, und das lässt sich abschalten. Den Bankabgleich gibt es nur, wenn du ihm den Zugriff auf Benachrichtigungen ausdrücklich erlaubst.</p>
-                <p class="sha">SHA-256: <code id="app-sha">e1e7c1014b8ffc6f1084d24c7dc82dcf5eb3affe057ae76d998809222a864463</code></p>
-              </details>
-            </div>
-            <div class="side-video">
-              <video src="media/geldfluss-im-blick.mp4?v=2" poster="media/geldfluss-poster.jpg?v=2" autoplay muted loop playsinline preload="metadata" aria-label="Kurzes Video: So funktioniert Geldfluss im Blick"></video>
-            </div>
+                <p>Alles liegt verschlüsselt nur auf deinem Handy, gesichert wird über eine eigene Datei mit Passwort. Die KI ist freiwillig und braucht einen eigenen Claude- oder Gemini-Schlüssel. Die App ersetzt keine Behandlung und stellt keine Diagnosen.</p>
+                <p class="sha">SHA-256: <code id="ks-sha">folgt mit dem ersten Build</code></p>
+            </details>
           </article>
           <article class="side-card reveal">
-            <div class="side-ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5"/></svg>
-            </div>
-            <div class="side-body">
-              <div class="side-tags"><span class="chip">Android</span><span class="chip">Widget</span><span class="chip">KI</span></div>
-              <h4>Essensplan</h4>
-              <p>Ein Knopf auf dem Homescreen: Zeitraum wählen, und die App plant Essen und Einkauf. Sie liest Waage und Garmin über Health Connect, erkennt Sporttage im Kalender, nutzt meine YAZIO-Rezepte, weiß was noch zu Hause ist, vergleicht die Angebote der Supermärkte in der Nähe und schickt die Liste direkt an Bring.</p>
-              <div class="dl-row">
-                <a class="btn side-btn" id="ep-dl" onclick="window.mauTrack('APK heruntergeladen', { app: 'essensplan', version: this.dataset.version || '0.2' })" href="downloads/essensplan-0.2.apk" download type="application/vnd.android.package-archive"><span aria-hidden="true">⬇</span> <span>APK herunterladen</span></a>
-                <span class="dl-meta" id="ep-meta">Version 0.2 · 27,6 MB · ab Android 9 · frühe Version</span>
+            <div class="side-head">
+              <div class="side-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1-8.2 5.3"/><path d="M13 7l-4 5.5h3L11 17l4-5.5h-3z"/></svg>
               </div>
-              <details class="dl-help">
-                <summary>So installierst du die App</summary>
-                <ol>
-                  <li>APK auf dem Android-Handy herunterladen und antippen, Installation aus dieser Quelle einmal erlauben.</li>
-                  <li>In der App Health Connect, Kalender und Standort freigeben und einen eigenen Claude- oder Gemini-API-Schlüssel eintragen.</li>
-                  <li>Widget „Essensplan“ auf den Homescreen ziehen.</li>
-                </ol>
-                <p>Schlüssel und Logins bleiben verschlüsselt auf deinem Handy. Die App spricht nur mit den Diensten, die du selbst einträgst. YAZIO, Bring und die Angebotssuche laufen über inoffizielle Schnittstellen und können sich jederzeit ändern.</p>
-                <p class="sha">SHA-256: <code id="ep-sha">ee045b8c1f7c43ea187dbafa9c93c36dcaae799997163a316e60731432aa2ef4</code></p>
-              </details>
-            </div>
-          </article>
-          <article class="side-card reveal">
-            <div class="side-ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 9l1.6 1.6L13 7.8"/><path d="M15 9.5h1.5"/><path d="M8.5 14h8M8.5 17.5h5.5"/></svg>
-            </div>
-            <div class="side-body">
-              <div class="side-tags"><span class="chip">Android</span><span class="chip">Widget</span><span class="chip">Produktivität</span></div>
-              <h4>Zentrale</h4>
-              <p>Ein Ort für alles, was mir durch den Kopf geht: Aufgaben, Projekte und Ideen statt verstreut in Kalender, Notizen und WhatsApp-Chats. Ganz oben wartet immer ein großes leeres Feld für den nächsten Gedanken, auch direkt im Widget auf dem Homescreen. Gedanken kann ich einfach einsprechen, Texte aus anderen Apps landen per Teilen sofort drin. Jedes Projekt ist eine eigene Kachel, darin ist alles nach Deadline und Wichtigkeit sortiert, und meine Aufgaben aus dem CardCircle-Projektplan laufen in beide Richtungen mit.</p>
-              <div class="dl-row">
-                <a class="btn side-btn" id="zt-dl" onclick="window.mauTrack('APK heruntergeladen', { app: 'zentrale', version: this.dataset.version || '0.1' })" href="downloads/zentrale-0.1.3.apk" download type="application/vnd.android.package-archive"><span aria-hidden="true">⬇</span> <span>APK herunterladen</span></a>
-                <span class="dl-meta" id="zt-meta">Version 0.1 · 25,3 MB · ab Android 9 · frühe Version</span>
+              <div>
+                <h4>Sport</h4>
+                <div class="side-tags"><span class="chip">Android</span><span class="chip">Widget</span><span class="chip">Garmin</span></div>
               </div>
-              <details class="dl-help">
-                <summary>So installierst du die App</summary>
-                <ol>
-                  <li>APK auf dem Android-Handy herunterladen und antippen, Installation aus dieser Quelle einmal erlauben.</li>
-                  <li>Widget „Zentrale“ auf den Homescreen ziehen und einfach losschreiben.</li>
-                  <li>Optional: unter ⚙ eigene Projekte anlegen.</li>
-                </ol>
-                <p>Alles bleibt auf deinem Handy und wird nur über die normale Android-Sicherung in deinem eigenen Google Drive gesichert. Die CardCircle-Anbindung ist nur für unser Team und braucht einen persönlichen Schlüssel.</p>
-                <p class="sha">SHA-256: <code id="zt-sha">999df7d640fb6582fbd37b0a917b1bd672e3ade390f5a161f2ed287cc09b4836</code></p>
-              </details>
             </div>
-          </article>
-          <article class="side-card reveal">
-            <div class="side-ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14h10l-1.4 6.2a1 1 0 0 1-1 .8H9.4a1 1 0 0 1-1-.8z"/><path d="M12 14V9"/><path d="M12 10.5C12 7.5 9.5 6 6.5 6c0 3 2 4.5 5.5 4.5z"/><path d="M12 9c0-3 2.5-5 5.5-5 0 3.2-2.2 5-5.5 5z"/></svg>
+            <p class="side-short">Tagesform, Ziele und ein Wochenplan, der sich nach mir richtet.</p>
+            <div class="dl-row">
+              <a class="btn side-btn" id="sp-dl" onclick="window.mauTrack('APK heruntergeladen', { app: 'sport', version: this.dataset.version || '0.1' })" href="https://github.com/mauetobias/mau-e/releases" download type="application/vnd.android.package-archive"><span aria-hidden="true">⬇</span> <span>APK herunterladen</span></a>
+              <span class="dl-meta" id="sp-meta">Version 0.1 · ab Android 9 · frühe Version</span>
             </div>
-            <div class="side-body">
-              <div class="side-tags"><span class="chip">Android</span><span class="chip">Widget</span><span class="chip">KI</span></div>
-              <h4>Pflanzen</h4>
-              <p>Für alle ohne grünen Daumen, also für mich. Die App erinnert ans Gießen, Düngen und an laufende Behandlungen, im Winter automatisch seltener. Ein Foto genügt: Gemini erkennt die Pflanze, legt ihr Pflegeprofil an und prüft bei jedem neuen Foto, wie es ihr geht. Entdeckt es Schädlinge wie Spinnmilben, gibt es einen Behandlungsplan mit Erinnerungen und den Hinweis auf Quarantäne. Auf dem Homescreen zeigt ein Widget, wer heute Wasser braucht, ein Tipp auf den Tropfen und sie ist gegossen. Dazu ein Lichtmesser über den Helligkeitssensor des Handys und ein Urlaubsplaner mit fertiger Anleitung für den Pflanzensitter.</p>
-              <div class="dl-row">
-                <a class="btn side-btn" id="pf-dl" onclick="window.mauTrack('APK heruntergeladen', { app: 'pflanzen', version: this.dataset.version || '0.1' })" href="https://github.com/mauetobias/mau-e/releases" download type="application/vnd.android.package-archive"><span aria-hidden="true">⬇</span> <span>APK herunterladen</span></a>
-                <span class="dl-meta" id="pf-meta">Version 0.1 · ab Android 9 · frühe Version</span>
-              </div>
-              <details class="dl-help">
-                <summary>So installierst du die App</summary>
-                <ol>
-                  <li>APK auf dem Android-Handy herunterladen und antippen, Installation aus dieser Quelle einmal erlauben.</li>
-                  <li>In den Einstellungen der App einen eigenen, kostenlosen Gemini-API-Schlüssel eintragen.</li>
-                  <li>Erste Pflanze fotografieren und das Widget „Pflanzen gießen“ auf den Homescreen ziehen.</li>
-                </ol>
-                <p>Pflanzen, Fotos und Tagebuch bleiben auf deinem Handy und landen nur in deiner eigenen Android-Sicherung. Fotos gehen ausschließlich an Gemini, wenn du einen Check startest.</p>
-                <p class="sha">SHA-256: <code id="pf-sha">folgt mit dem ersten Build</code></p>
-              </details>
-            </div>
-          </article>
-          <article class="side-card reveal">
-            <div class="side-ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M12 11.5c-1.6 2-2.5 3.3-2.5 4.4a2.5 2.5 0 0 0 5 0c0-1.1-.9-2.4-2.5-4.4z"/></svg>
-            </div>
-            <div class="side-body">
-              <div class="side-tags"><span class="chip">Android</span><span class="chip">Widget</span><span class="chip">Smart Home</span></div>
-              <h4>Raumklima</h4>
-              <p>Ein kleiner Bote, der alle fünf Minuten im Netz nach meiner Wohnung schaut. Er liest den Netatmo Home Coach, schaltet den Luftentfeuchter nach echter Raumfeuchte statt nach seinem eigenen Sensor, hält nachts Ruhe und schickt den Saugroboter einmal am Tag los, aber nur, wenn im Kalender gerade nichts ansteht. Das Widget zeigt Luftfeuchte, CO₂, Temperatur und Entfeuchter auf einen Blick, von breit bis eine Kachel schmal. Und morgens startet die App beim Ausschalten des Weckers oder beim ersten Entsperren Licht und Musik. Alle Messwerte werden verschlüsselt mitgeschrieben und lassen sich als CSV exportieren.</p>
-              <div class="dl-row">
-                <a class="btn side-btn" id="rk-dl" onclick="window.mauTrack('APK heruntergeladen', { app: 'raumklima', version: this.dataset.version || '1' })" href="https://github.com/mauetobias/raumklima/releases/latest" download type="application/vnd.android.package-archive"><span aria-hidden="true">⬇</span> <span>APK herunterladen</span></a>
-                <span class="dl-meta" id="rk-meta">ab Android 9 · frühe Version</span>
-              </div>
-              <details class="dl-help">
-                <summary>So installierst du die App</summary>
-                <ol>
-                  <li>APK auf dem Android-Handy herunterladen und antippen, Installation aus dieser Quelle einmal erlauben.</li>
-                  <li>Den Schlüssel deines eigenen Raumklima-Boten eintragen (der Bote läuft als GitHub-Workflow, Code im <a href="https://github.com/mauetobias/raumklima">Repo raumklima</a>).</li>
-                  <li>Das Widget „Raumklima“ auf den Homescreen ziehen und beliebig groß oder schmal machen.</li>
-                </ol>
-                <p>Messwerte liegen nur verschlüsselt im Repo, Zugangsdaten ausschließlich in den GitHub-Secrets. Die App meldet sich selbst, sobald eine neue Version da ist.</p>
-                <p class="sha">SHA-256: <code id="rk-sha">wird beim Laden ermittelt</code></p>
-              </details>
-            </div>
-          </article>
-          <article class="side-card reveal">
-            <div class="side-ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1-8.2 5.3"/><path d="M13 7l-4 5.5h3L11 17l4-5.5h-3z"/></svg>
-            </div>
-            <div class="side-body">
-              <div class="side-tags"><span class="chip">Android</span><span class="chip">Widget</span><span class="chip">Garmin</span></div>
-              <h4>Sport</h4>
+            <details class="dl-help">
+              <summary>Details und Installation</summary>
               <p>Meine Sportziele und alles, was dazugehört, an einem Ort. Die App holt Schlaf, Ruhepuls, Schritte und Einheiten von der Garmin, das Gewicht von der Waage und die Luft im Schlafzimmer vom Netatmo Home Coach. Daraus rechnet sie jeden Morgen eine Tagesform von 0 bis 100, und ein kurzer Körper-Check mit Husten, Hals und Lunge sagt, ob heute Training, nur locker oder Pause dran ist. Sie plant die Woche passend zu Zielen, Kalender, Wetter und den Kursen im Studio inklusive freier Plätze, mit Ruhetagen dazwischen und Zeit fürs Umziehen und Duschen im Kalender. Erledigtes hakt die Garmin von selbst ab, und das Widget zeigt die heutige Einheit groß auf dem Homescreen.</p>
-              <div class="dl-row">
-                <a class="btn side-btn" id="sp-dl" onclick="window.mauTrack('APK heruntergeladen', { app: 'sport', version: this.dataset.version || '0.1' })" href="https://github.com/mauetobias/mau-e/releases" download type="application/vnd.android.package-archive"><span aria-hidden="true">⬇</span> <span>APK herunterladen</span></a>
-                <span class="dl-meta" id="sp-meta">Version 0.1 · ab Android 9 · frühe Version</span>
-              </div>
-              <details class="dl-help">
-                <summary>So installierst du die App</summary>
+              <p class="dl-how">So installierst du die App</p>
                 <ol>
-                  <li>APK auf dem Android-Handy herunterladen und antippen, Installation aus dieser Quelle einmal erlauben.</li>
-                  <li>In Garmin Connect und in der Waagen-App Health Connect einschalten, dann in Sport auf „Freigeben“ tippen.</li>
-                  <li>Erstes Ziel anlegen und das Widget „Sport: Form heute“ auf den Homescreen ziehen.</li>
+                <li>APK auf dem Android-Handy herunterladen und antippen, Installation aus dieser Quelle einmal erlauben.</li>
+                <li>In Garmin Connect und in der Waagen-App Health Connect einschalten, dann in Sport auf „Freigeben“ tippen.</li>
+                <li>Erstes Ziel anlegen und das Widget „Sport: Form heute“ auf den Homescreen ziehen.</li>
                 </ol>
                 <p>Alle Werte bleiben auf deinem Handy und landen nur in deiner eigenen Android-Sicherung. Die Tagesform ist eine eigene Einschätzung der App und kein medizinischer Rat.</p>
                 <p class="sha">SHA-256: <code id="sp-sha">folgt mit dem ersten Build</code></p>
-              </details>
-            </div>
+            </details>
           </article>
           <article class="side-card reveal">
-            <div class="side-ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/></svg>
-            </div>
-            <div class="side-body">
-              <div class="side-tags"><span class="chip">Android</span><span class="chip">Reisen</span></div>
-              <h4>Reisespar</h4>
-              <p>Für alle, die öfter unterwegs sind als zu Hause. Eine Suche vergleicht Bahn, Fahrten mit dem Deutschlandticket, FlixBus, FlixTrain und BlaBlaCar und zeigt den günstigsten, den schnellsten und den besten Weg. Bei der Bahn prüft sie jede Teilstrecke und findet Teiltickets, die zusammen weniger kosten als das durchgehende Ticket. Unterwegs begleitet sie die Fahrt mit Echtzeitdaten: Wackelt ein Anschluss, kommen sofort Alternativen aufs Handy. Flüge vergleicht sie über mehrere Länder und Flughäfen im Grenzgebiet, Hotels über alle großen Portale. Tickets liegen offline in der App, mit voller Helligkeit für die Kontrolle.</p>
-              <div class="dl-row">
-                <a class="btn side-btn" id="rs-dl" onclick="window.mauTrack('APK heruntergeladen', { app: 'reisespar', version: this.dataset.version || '0.2' })" href="https://github.com/mauetobias/mau-e/releases" download type="application/vnd.android.package-archive"><span aria-hidden="true">⬇</span> <span>APK herunterladen</span></a>
-                <span class="dl-meta" id="rs-meta">Version 0.2 · ab Android 9 · frühe Version</span>
+            <div class="side-head">
+              <div class="side-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5"/></svg>
               </div>
-              <details class="dl-help">
-                <summary>So installierst du die App</summary>
+              <div>
+                <h4>Essensplan</h4>
+                <div class="side-tags"><span class="chip">Android</span><span class="chip">Widget</span><span class="chip">KI</span></div>
+              </div>
+            </div>
+            <p class="side-short">Plant Essen und Einkauf passend zu Sport, Vorrat und Angeboten.</p>
+            <div class="dl-row">
+              <a class="btn side-btn" id="ep-dl" onclick="window.mauTrack('APK heruntergeladen', { app: 'essensplan', version: this.dataset.version || '0.2' })" href="downloads/essensplan-0.2.apk" download type="application/vnd.android.package-archive"><span aria-hidden="true">⬇</span> <span>APK herunterladen</span></a>
+              <span class="dl-meta" id="ep-meta">Version 0.2 · 27,6 MB · ab Android 9 · frühe Version</span>
+            </div>
+            <details class="dl-help">
+              <summary>Details und Installation</summary>
+              <p>Ein Knopf auf dem Homescreen: Zeitraum wählen, und die App plant Essen und Einkauf. Sie liest Waage und Garmin über Health Connect, erkennt Sporttage im Kalender, nutzt meine YAZIO-Rezepte, weiß was noch zu Hause ist, vergleicht die Angebote der Supermärkte in der Nähe und schickt die Liste direkt an Bring.</p>
+              <p class="dl-how">So installierst du die App</p>
                 <ol>
-                  <li>APK auf dem Android-Handy herunterladen und antippen, Installation aus dieser Quelle einmal erlauben.</li>
-                  <li>Unter „Mehr“ BahnCard und Deutschlandticket eintragen.</li>
-                  <li>Bei einer Bahnverbindung auf „Fahrt begleiten“ tippen und Benachrichtigungen erlauben.</li>
+                <li>APK auf dem Android-Handy herunterladen und antippen, Installation aus dieser Quelle einmal erlauben.</li>
+                <li>In der App Health Connect, Kalender und Standort freigeben und einen eigenen Claude- oder Gemini-API-Schlüssel eintragen.</li>
+                <li>Widget „Essensplan“ auf den Homescreen ziehen.</li>
+                </ol>
+                <p>Schlüssel und Logins bleiben verschlüsselt auf deinem Handy. Die App spricht nur mit den Diensten, die du selbst einträgst. YAZIO, Bring und die Angebotssuche laufen über inoffizielle Schnittstellen und können sich jederzeit ändern.</p>
+                <p class="sha">SHA-256: <code id="ep-sha">ee045b8c1f7c43ea187dbafa9c93c36dcaae799997163a316e60731432aa2ef4</code></p>
+            </details>
+          </article>
+          <p class="side-group">Alltag im Griff</p>
+          <article class="side-card reveal">
+            <div class="side-head">
+              <div class="side-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 9l1.6 1.6L13 7.8"/><path d="M15 9.5h1.5"/><path d="M8.5 14h8M8.5 17.5h5.5"/></svg>
+              </div>
+              <div>
+                <h4>Zentrale</h4>
+                <div class="side-tags"><span class="chip">Android</span><span class="chip">Widget</span><span class="chip">Produktivität</span></div>
+              </div>
+            </div>
+            <p class="side-short">Ein Ort für Aufgaben, Projekte und Ideen.</p>
+            <div class="dl-row">
+              <a class="btn side-btn" id="zt-dl" onclick="window.mauTrack('APK heruntergeladen', { app: 'zentrale', version: this.dataset.version || '0.1' })" href="downloads/zentrale-0.1.3.apk" download type="application/vnd.android.package-archive"><span aria-hidden="true">⬇</span> <span>APK herunterladen</span></a>
+              <span class="dl-meta" id="zt-meta">Version 0.1 · 25,3 MB · ab Android 9 · frühe Version</span>
+            </div>
+            <details class="dl-help">
+              <summary>Details und Installation</summary>
+              <p>Ein Ort für alles, was mir durch den Kopf geht: Aufgaben, Projekte und Ideen statt verstreut in Kalender, Notizen und WhatsApp-Chats. Ganz oben wartet immer ein großes leeres Feld für den nächsten Gedanken, auch direkt im Widget auf dem Homescreen. Gedanken kann ich einfach einsprechen, Texte aus anderen Apps landen per Teilen sofort drin. Jedes Projekt ist eine eigene Kachel, darin ist alles nach Deadline und Wichtigkeit sortiert, und meine Aufgaben aus dem CardCircle-Projektplan laufen in beide Richtungen mit.</p>
+              <p class="dl-how">So installierst du die App</p>
+                <ol>
+                <li>APK auf dem Android-Handy herunterladen und antippen, Installation aus dieser Quelle einmal erlauben.</li>
+                <li>Widget „Zentrale“ auf den Homescreen ziehen und einfach losschreiben.</li>
+                <li>Optional: unter ⚙ eigene Projekte anlegen.</li>
+                </ol>
+                <p>Alles bleibt auf deinem Handy und wird nur über die normale Android-Sicherung in deinem eigenen Google Drive gesichert. Die CardCircle-Anbindung ist nur für unser Team und braucht einen persönlichen Schlüssel.</p>
+                <p class="sha">SHA-256: <code id="zt-sha">999df7d640fb6582fbd37b0a917b1bd672e3ade390f5a161f2ed287cc09b4836</code></p>
+            </details>
+          </article>
+          <article class="side-card reveal">
+            <div class="side-head">
+              <div class="side-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 15l2-2.5 2 1.5 2.5-3.5"/><path d="M11 18.5h2"/></svg>
+              </div>
+              <div>
+                <h4>Geldfluss im Blick</h4>
+                <div class="side-tags"><span class="chip">Android</span><span class="chip">Widget</span></div>
+              </div>
+            </div>
+            <p class="side-short">Widget, das zeigt, wo ich finanziell gerade stehe.</p>
+            <div class="dl-row">
+              <a class="btn side-btn" id="app-dl" onclick="window.mauTrack('APK heruntergeladen', { version: this.dataset.version || '2.2' })" href="downloads/geldfluss-im-blick-2.2.apk" download type="application/vnd.android.package-archive"><span aria-hidden="true">⬇</span> <span>APK herunterladen</span></a>
+              <span class="dl-meta" id="app-meta">Version 2.2 · 24,8 MB · ab Android 14</span>
+            </div>
+            <details class="dl-help">
+              <summary>Details und Installation</summary>
+              <p>Ein kleines Android-Widget, entstanden aus eigenem Bedarf: damit ich immer weiß, wo ich finanziell gerade stehe, auch wenn Geld zwischen Konten wandert und Abbuchungen erst später kommen.</p>
+                <div class="side-video"> <video src="media/geldfluss-im-blick.mp4?v=2" poster="media/geldfluss-poster.jpg?v=2" autoplay muted loop playsinline preload="metadata" aria-label="Kurzes Video: So funktioniert Geldfluss im Blick"></video> </div>
+              <p class="dl-how">So installierst du die App</p>
+                <ol>
+                <li>APK auf dem Android-Handy herunterladen und antippen.</li>
+                <li>Android fragt einmal, ob Apps aus dieser Quelle installiert werden dürfen. Das ist bei Apps außerhalb des Play Stores normal.</li>
+                <li>Widget auf dem Homescreen hinzufügen und loslegen.</li>
+                </ol>
+                <p>Deine Buchungen bleiben auf deinem Handy und werden nirgendwohin gesendet. Online geht die App nur, um die Wechselkurse der EZB abzurufen, und das lässt sich abschalten. Den Bankabgleich gibt es nur, wenn du ihm den Zugriff auf Benachrichtigungen ausdrücklich erlaubst.</p>
+                <p class="sha">SHA-256: <code id="app-sha">e1e7c1014b8ffc6f1084d24c7dc82dcf5eb3affe057ae76d998809222a864463</code></p>
+            </details>
+          </article>
+          <article class="side-card reveal">
+            <div class="side-head">
+              <div class="side-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14h10l-1.4 6.2a1 1 0 0 1-1 .8H9.4a1 1 0 0 1-1-.8z"/><path d="M12 14V9"/><path d="M12 10.5C12 7.5 9.5 6 6.5 6c0 3 2 4.5 5.5 4.5z"/><path d="M12 9c0-3 2.5-5 5.5-5 0 3.2-2.2 5-5.5 5z"/></svg>
+              </div>
+              <div>
+                <h4>Pflanzen</h4>
+                <div class="side-tags"><span class="chip">Android</span><span class="chip">Widget</span><span class="chip">KI</span></div>
+              </div>
+            </div>
+            <p class="side-short">Erinnert ans Gießen und prüft per Foto, wie es der Pflanze geht.</p>
+            <div class="dl-row">
+              <a class="btn side-btn" id="pf-dl" onclick="window.mauTrack('APK heruntergeladen', { app: 'pflanzen', version: this.dataset.version || '0.1' })" href="https://github.com/mauetobias/mau-e/releases" download type="application/vnd.android.package-archive"><span aria-hidden="true">⬇</span> <span>APK herunterladen</span></a>
+              <span class="dl-meta" id="pf-meta">Version 0.1 · ab Android 9 · frühe Version</span>
+            </div>
+            <details class="dl-help">
+              <summary>Details und Installation</summary>
+              <p>Für alle ohne grünen Daumen, also für mich. Die App erinnert ans Gießen, Düngen und an laufende Behandlungen, im Winter automatisch seltener. Ein Foto genügt: Gemini erkennt die Pflanze, legt ihr Pflegeprofil an und prüft bei jedem neuen Foto, wie es ihr geht. Entdeckt es Schädlinge wie Spinnmilben, gibt es einen Behandlungsplan mit Erinnerungen und den Hinweis auf Quarantäne. Auf dem Homescreen zeigt ein Widget, wer heute Wasser braucht, ein Tipp auf den Tropfen und sie ist gegossen. Dazu ein Lichtmesser über den Helligkeitssensor des Handys und ein Urlaubsplaner mit fertiger Anleitung für den Pflanzensitter.</p>
+              <p class="dl-how">So installierst du die App</p>
+                <ol>
+                <li>APK auf dem Android-Handy herunterladen und antippen, Installation aus dieser Quelle einmal erlauben.</li>
+                <li>In den Einstellungen der App einen eigenen, kostenlosen Gemini-API-Schlüssel eintragen.</li>
+                <li>Erste Pflanze fotografieren und das Widget „Pflanzen gießen“ auf den Homescreen ziehen.</li>
+                </ol>
+                <p>Pflanzen, Fotos und Tagebuch bleiben auf deinem Handy und landen nur in deiner eigenen Android-Sicherung. Fotos gehen ausschließlich an Gemini, wenn du einen Check startest.</p>
+                <p class="sha">SHA-256: <code id="pf-sha">folgt mit dem ersten Build</code></p>
+            </details>
+          </article>
+          <p class="side-group">Zuhause und unterwegs</p>
+          <article class="side-card reveal">
+            <div class="side-head">
+              <div class="side-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M12 11.5c-1.6 2-2.5 3.3-2.5 4.4a2.5 2.5 0 0 0 5 0c0-1.1-.9-2.4-2.5-4.4z"/></svg>
+              </div>
+              <div>
+                <h4>Raumklima</h4>
+                <div class="side-tags"><span class="chip">Android</span><span class="chip">Widget</span><span class="chip">Smart Home</span></div>
+              </div>
+            </div>
+            <p class="side-short">Hält Luftfeuchte und Luft in der Wohnung von allein im Lot.</p>
+            <div class="dl-row">
+              <a class="btn side-btn" id="rk-dl" onclick="window.mauTrack('APK heruntergeladen', { app: 'raumklima', version: this.dataset.version || '1' })" href="https://github.com/mauetobias/raumklima/releases/latest" download type="application/vnd.android.package-archive"><span aria-hidden="true">⬇</span> <span>APK herunterladen</span></a>
+              <span class="dl-meta" id="rk-meta">ab Android 9 · frühe Version</span>
+            </div>
+            <details class="dl-help">
+              <summary>Details und Installation</summary>
+              <p>Ein kleiner Bote, der alle fünf Minuten im Netz nach meiner Wohnung schaut. Er liest den Netatmo Home Coach, schaltet den Luftentfeuchter nach echter Raumfeuchte statt nach seinem eigenen Sensor, hält nachts Ruhe und schickt den Saugroboter einmal am Tag los, aber nur, wenn im Kalender gerade nichts ansteht. Das Widget zeigt Luftfeuchte, CO₂, Temperatur und Entfeuchter auf einen Blick, von breit bis eine Kachel schmal. Und morgens startet die App beim Ausschalten des Weckers oder beim ersten Entsperren Licht und Musik. Alle Messwerte werden verschlüsselt mitgeschrieben und lassen sich als CSV exportieren.</p>
+              <p class="dl-how">So installierst du die App</p>
+                <ol>
+                <li>APK auf dem Android-Handy herunterladen und antippen, Installation aus dieser Quelle einmal erlauben.</li>
+                <li>Den Schlüssel deines eigenen Raumklima-Boten eintragen (der Bote läuft als GitHub-Workflow, Code im <a href="https://github.com/mauetobias/raumklima">Repo raumklima</a>).</li>
+                <li>Das Widget „Raumklima“ auf den Homescreen ziehen und beliebig groß oder schmal machen.</li>
+                </ol>
+                <p>Messwerte liegen nur verschlüsselt im Repo, Zugangsdaten ausschließlich in den GitHub-Secrets. Die App meldet sich selbst, sobald eine neue Version da ist.</p>
+                <p class="sha">SHA-256: <code id="rk-sha">wird beim Laden ermittelt</code></p>
+            </details>
+          </article>
+          <article class="side-card reveal">
+            <div class="side-head">
+              <div class="side-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/></svg>
+              </div>
+              <div>
+                <h4>Reisespar</h4>
+                <div class="side-tags"><span class="chip">Android</span><span class="chip">Reisen</span></div>
+              </div>
+            </div>
+            <p class="side-short">Findet den günstigsten Weg mit Bahn, Bus und Mitfahrt.</p>
+            <div class="dl-row">
+              <a class="btn side-btn" id="rs-dl" onclick="window.mauTrack('APK heruntergeladen', { app: 'reisespar', version: this.dataset.version || '0.2' })" href="https://github.com/mauetobias/mau-e/releases" download type="application/vnd.android.package-archive"><span aria-hidden="true">⬇</span> <span>APK herunterladen</span></a>
+              <span class="dl-meta" id="rs-meta">Version 0.2 · ab Android 9 · frühe Version</span>
+            </div>
+            <details class="dl-help">
+              <summary>Details und Installation</summary>
+              <p>Für alle, die öfter unterwegs sind als zu Hause. Eine Suche vergleicht Bahn, Fahrten mit dem Deutschlandticket, FlixBus, FlixTrain und BlaBlaCar und zeigt den günstigsten, den schnellsten und den besten Weg. Bei der Bahn prüft sie jede Teilstrecke und findet Teiltickets, die zusammen weniger kosten als das durchgehende Ticket. Unterwegs begleitet sie die Fahrt mit Echtzeitdaten: Wackelt ein Anschluss, kommen sofort Alternativen aufs Handy. Flüge vergleicht sie über mehrere Länder und Flughäfen im Grenzgebiet, Hotels über alle großen Portale. Tickets liegen offline in der App, mit voller Helligkeit für die Kontrolle.</p>
+              <p class="dl-how">So installierst du die App</p>
+                <ol>
+                <li>APK auf dem Android-Handy herunterladen und antippen, Installation aus dieser Quelle einmal erlauben.</li>
+                <li>Unter „Mehr“ BahnCard und Deutschlandticket eintragen.</li>
+                <li>Bei einer Bahnverbindung auf „Fahrt begleiten“ tippen und Benachrichtigungen erlauben.</li>
                 </ol>
                 <p>Die Suche läuft direkt auf deinem Handy, ohne Server dazwischen. Für Flüge und Hotels trägst du unter „Mehr“ einen eigenen, kostenlosen SerpApi-Schlüssel ein. Tickets und Einstellungen bleiben auf deinem Handy.</p>
                 <p class="sha">SHA-256: <code id="rs-sha">folgt mit dem ersten Build</code></p>
-              </details>
-            </div>
+            </details>
           </article>
           <div class="side-card side-next reveal">
             <span class="slot-plus" aria-hidden="true">+</span>
@@ -1346,7 +1411,7 @@
               <h4>Das nächste Side Project</h4>
               <p>Liegt schon im Kopf bereit.</p>
             </div>
-          </div>
+        </div>
         </div>
 
         <h3 class="more-sub">Bald mehr über mich</h3>
@@ -1825,6 +1890,14 @@
   fetch('data/reisespar.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (a) {
     if (!a || !a.url) return;
     var dl = document.getElementById('rs-dl'), meta = document.getElementById('rs-meta'), sha = document.getElementById('rs-sha');
+    if (dl) { dl.href = a.url; dl.dataset.version = a.version; }
+    mauMeta(meta, a.version, a.size, 9);
+    if (sha && a.sha256) sha.textContent = a.sha256;
+  }).catch(function () {});
+  // Kopfsache: data/kopfsache.json wird bei jedem Build automatisch aktualisiert
+  fetch('data/kopfsache.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (a) {
+    if (!a || !a.url) return;
+    var dl = document.getElementById('ks-dl'), meta = document.getElementById('ks-meta'), sha = document.getElementById('ks-sha');
     if (dl) { dl.href = a.url; dl.dataset.version = a.version; }
     mauMeta(meta, a.version, a.size, 9);
     if (sha && a.sha256) sha.textContent = a.sha256;

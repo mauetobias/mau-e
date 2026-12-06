@@ -224,6 +224,23 @@
  "15 Minuten kennenlernen": "15 minute intro call",
  "Digitale Visitenkarte": "Digital business card",
  "Visitenkarte": "Business card",
+ "Kopf und Körper": "Mind and body",
+ "Alltag im Griff": "Everyday life sorted",
+ "Zuhause und unterwegs": "At home and on the road",
+ "Details und Installation": "Details and installation",
+ "Kopfsache": "Kopfsache (mind matters)",
+ "Stimmung, Tagebuch und Werkzeuge für schwere Tage an einem Ort.": "Mood, journal and tools for hard days in one place.",
+ "Tagesform, Ziele und ein Wochenplan, der sich nach mir richtet.": "Daily form, goals and a weekly plan that adapts to me.",
+ "Plant Essen und Einkauf passend zu Sport, Vorrat und Angeboten.": "Plans meals and shopping around sport, pantry and current offers.",
+ "Ein Ort für Aufgaben, Projekte und Ideen.": "One place for tasks, projects and ideas.",
+ "Widget, das zeigt, wo ich finanziell gerade stehe.": "A widget that shows where I stand financially right now.",
+ "Erinnert ans Gießen und prüft per Foto, wie es der Pflanze geht.": "Reminds me to water and checks by photo how the plant is doing.",
+ "Hält Luftfeuchte und Luft in der Wohnung von allein im Lot.": "Keeps humidity and air at home in balance on its own.",
+ "Findet den günstigsten Weg mit Bahn, Bus und Mitfahrt.": "Finds the cheapest way by train, bus and ride share.",
+ "Der fehlende Baustein neben Sport und Essen: ein Ort für alles, was im Kopf passiert. Die Stimmung trage ich mit einem Tipp ein, auch direkt im Widget. Abends fragt die App, was mich an dem Tag berührt hat, und zeigt mit der Zeit, welche Werte mir wichtig sind. Gedanken kann ich einfach erzählen oder diktieren, daraus werden Stichpunkte fürs Tagebuch. Dazu kommen ein Werkzeugkoffer für schwere Tage, eigene Frühwarnzeichen und ein Verlauf, der zeigt, was guttut. Beim Einrichten wählt jeder seine eigenen Themen, von Stress bis einfach Selbstfürsorge.": "The missing piece next to sport and food: one place for everything that goes on in my head. I log my mood with one tap, right from the widget too. In the evening the app asks what touched me that day and over time shows which values matter to me. I can simply tell or dictate my thoughts and they become bullet points for the journal. On top of that there is a toolbox for hard days, my own early warning signs and a history that shows what does me good. During setup everyone picks their own topics, from stress to plain self-care.",
+ "Beim Einrichten die eigenen Themen wählen und die abendliche Erinnerung einschalten.": "Pick your own topics during setup and switch on the evening reminder.",
+ "Das Widget „Kopfsache: Stimmung“ auf den Homescreen ziehen.": "Drag the “Kopfsache: Stimmung” widget onto your home screen.",
+ "Alles liegt verschlüsselt nur auf deinem Handy, gesichert wird über eine eigene Datei mit Passwort. Die KI ist freiwillig und braucht einen eigenen Claude- oder Gemini-Schlüssel. Die App ersetzt keine Behandlung und stellt keine Diagnosen.": "Everything stays encrypted on your phone only, backed up through your own password-protected file. AI is optional and needs your own Claude or Gemini key. The app does not replace treatment and makes no diagnoses.",
  "Impressum": "Legal notice"
 };
   var META = {

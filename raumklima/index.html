@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Raumklima verbinden</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #1f2e38; color: #eef3f5; margin: 0; min-height: 100vh;
+         display: flex; align-items: center; justify-content: center; text-align: center; }
+  main { max-width: 360px; padding: 24px; }
+  a.knopf { display: inline-block; margin-top: 20px; padding: 14px 22px; border-radius: 14px; background: #e1f0ff;
+            color: #1f2e38; text-decoration: none; font-weight: 600; }
+  p { color: #b8c6cd; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🌴 Raumklima verbinden</h1>
+  <p id="text">Öffnet die Pflanzen-App und verbindet sie mit deiner Raumklima-Steuerung.</p>
+  <a class="knopf" id="knopf" href="#">In der Pflanzen-App öffnen</a>
+</main>
+<script>
+  // Der Schlüssel steht nur hinter dem # und wird deshalb nie an einen Server geschickt.
+  var k = (location.hash || '').replace(/^#k=/, '').replace(/^#/, '');
+  var knopf = document.getElementById('knopf');
+  if (k.length < 16) {
+    document.getElementById('text').textContent = 'Der Link ist unvollständig. Bitte den Link aus der Tabelle „Raumklima Protokoll“ nehmen.';
+    knopf.style.display = 'none';
+  } else {
+    var ziel = 'pflanzen://raumklima?k=' + encodeURIComponent(k);
+    knopf.href = ziel;
+    location.href = ziel;
+  }
+</script>
+</body>
+</html>

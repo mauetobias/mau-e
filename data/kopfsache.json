@@ -1,7 +1,7 @@
 {
-  "version": "0.1.10",
-  "code": 10,
-  "url": "https://github.com/mauetobias/mau-e/releases/download/kopfsache-v0.1.10/Kopfsache.apk",
+  "version": "0.1.12",
+  "code": 12,
+  "url": "https://github.com/mauetobias/mau-e/releases/download/kopfsache-v0.1.12/Kopfsache.apk",
   "size": "4,5 MB",
-  "sha256": "0cdfd329f47483d96c10f96f2304a18ab55e49f10adee2f149dcdc1c1e8df945"
+  "sha256": "277a275b06f6530da03acfb11bd782266a2d67e52a90d45996821b99a28c6ed8"
 }

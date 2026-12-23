@@ -112,7 +112,7 @@
  "Zum Shop": "Visit the shop",
  "Spark Zero": "Spark Zero",
  "Der Funke vor dem ersten Funken. Hier wird gerade dran gearbeitet.": "The spark before the first spark. Work in progress.",
- "Licht anmachen": "Turn on the light",
+ "Lass es funken": "Let it spark",
  "Auf LinkedIn vernetzen": "Connect on LinkedIn",
  "Städte verantwortet": "cities led",
  "Gestartet mit dem Aufbau in Kaiserslautern, dann Schritt für Schritt mehr Verantwortung: Frankfurt und Darmstadt, die Eröffnung von Rüsselsheim und als Regionalleiter zusätzlich Mainz und Wiesbaden.": "Started by building up Kaiserslautern, then took on more step by step: Frankfurt and Darmstadt, the launch of Rüsselsheim and, as regional lead, Mainz and Wiesbaden as well.",

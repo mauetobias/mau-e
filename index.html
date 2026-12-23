@@ -475,7 +475,7 @@
     .venture.slot, .venture.soon { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center; }
     .venture.slot > *:not(:first-child), .venture.soon > *:not(:first-child) { grid-column: 2; }
     .venture.slot > :first-child, .venture.soon > :first-child { grid-row: 1 / span 2; }
-    .venture.slot { border: 2px dashed rgba(243, 238, 230, .35); color: var(--offwhite); }
+    .venture.slot { grid-column: 1 / -1; border: 2px dashed rgba(243, 238, 230, .35); color: var(--offwhite); }
     .venture.slot:hover { border-color: var(--clay); transform: translateY(-4px); }
     .slot-plus { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(243,238,230,.1); font-size: 1.4rem; color: var(--clay); margin: 0; transition: transform .3s, background .3s; }
     .venture.slot:hover .slot-plus { transform: rotate(90deg); background: var(--clay); color: var(--charcoal); }
@@ -494,6 +494,17 @@
     .mds-cta { justify-self: start; display: inline-block; padding: 9px 16px; border-radius: 3px; background: #6d1f25; border: 1px solid #8a333a; color: #ece3d3; font-weight: 700; font-size: .9rem; letter-spacing: .02em; transition: background .3s; }
     #ventures .venture.soon.mds:hover .mds-cta { background: #8a2a31; }
     @media (prefers-reduced-motion: reduce) { .mds-hanger { transition: none; } }
+    /* Spark Zero: dunkle Karte, in der ein kleines Licht brennt */
+    #ventures .venture.soon.sz { position: relative; overflow: hidden; border-radius: 18px; padding: 20px 22px 20px 18px; color: #f7f1e6; border: 1px solid rgba(255, 180, 94, .28); background: radial-gradient(circle at 50px 50%, rgba(255, 140, 50, .34), rgba(255, 122, 26, .1) 90px, transparent 190px), #0a0a0c; box-shadow: 0 24px 50px -28px rgba(0,0,0,.8); }
+    #ventures .venture.soon.sz:hover { transform: translateY(-4px); border-color: rgba(255, 180, 94, .7); }
+    #ventures .venture.soon.sz h3 { color: #f7f1e6; font-size: 1.35rem; }
+    #ventures .venture.soon.sz p { color: #c4bbae; font-size: .95rem; margin: 2px 0 12px; }
+    .sz-light { width: 62px; height: auto; margin: 0 4px; }
+    .sz-light circle:last-child { animation: szflicker 5.3s linear infinite; }
+    @keyframes szflicker { 0%, 56%, 62%, 66%, 100% { opacity: 1; } 28% { opacity: .75; } 59%, 64% { opacity: .35; } }
+    .sz-cta { justify-self: start; display: inline-block; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(255, 180, 94, .6); color: #ffd9a8; font-weight: 700; font-size: .9rem; transition: background .3s, color .3s; }
+    #ventures .venture.soon.sz:hover .sz-cta { background: #ffb45e; color: #17171a; }
+    @media (prefers-reduced-motion: reduce) { .sz-light circle:last-child { animation: none; } }
     @media (max-width: 760px) {
       .venture-grid { grid-template-columns: 1fr; }
       .venture.main, .venture.main.has-gallery { grid-template-columns: 1fr; }
@@ -1074,10 +1085,14 @@
             <div class="g-dots" aria-hidden="true"></div>
           </div>
         </article>
-        <a class="venture slot reveal" href="#contact">
-          <span class="slot-plus" aria-hidden="true">+</span>
-          <h3>Dein Projekt hier?</h3>
-          <p>Du baust etwas Neues und suchst jemanden, der mit anpackt? Lass uns darüber sprechen.</p>
+        <a class="venture soon sz reveal" href="https://mauetobias.github.io/spark-zero/" target="_blank" rel="noopener" onclick="window.mauTrack && window.mauTrack('Spark Zero geöffnet')">
+          <svg class="sz-light" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="33" fill="none" stroke="#f7f1e6" stroke-width="7"/>
+            <circle cx="50" cy="50" r="9" fill="#ffb45e"/>
+          </svg>
+          <h3>Spark Zero</h3>
+          <p>Der Funke vor dem ersten Funken. Hier wird gerade dran gearbeitet.</p>
+          <span class="sz-cta">Licht anmachen</span>
         </a>
         <a class="venture soon mds reveal" href="https://www.demonsouriant.com" target="_blank" rel="noopener" onclick="window.mauTrack && window.mauTrack('Maison Démon Souriant geöffnet')">
           <svg class="mds-hanger" viewBox="0 0 300 380" aria-hidden="true">
@@ -1089,6 +1104,11 @@
           <h3>Maison Démon Souriant</h3>
           <p>Shirts aus dem Siebdruck. Hier holst du dir deins.</p>
           <span class="mds-cta">Zum Shop</span>
+        </a>
+        <a class="venture slot reveal" href="#contact">
+          <span class="slot-plus" aria-hidden="true">+</span>
+          <h3>Dein Projekt hier?</h3>
+          <p>Du baust etwas Neues und suchst jemanden, der mit anpackt? Lass uns darüber sprechen.</p>
         </a>
       </div></div>
     </section>
@@ -1808,7 +1828,7 @@
       els.forEach(function (e, i) { e.style.transitionDelay = (e.classList.contains('card') || e.classList.contains('stat') ? (i % 4) * 90 : 0) + 'ms'; io.observe(e); });
     })();
   </script>
-  <script src="i18n.js?v=21"></script>
+  <script src="i18n.js?v=22"></script>
   <script>
     (function () {
       var el = document.getElementById('last-grown'); if (!el) return;
@@ -1824,7 +1844,7 @@
   <script src="analytics.js?v=2"></script>
   <script src="booking.js?v=1"></script>
   <script src="design.js?v=5"></script>
-  <script src="retro.js?v=2"></script>
+  <script src="retro.js?v=3"></script>
   <script src="orbit.js?v=2"></script>
   <script>
     (function () {

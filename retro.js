@@ -96,9 +96,9 @@
         '<img src="img/cardcircle.svg?v=2" alt="CardCircle" width="100"></td><td valign="top"><b><font size="+1">' + esc(txt('h3', main)) + '</font></b> · <i>' + esc(txt('.v-role', main)) + '</i><br>' +
         esc(txt('.v-text', main)) + '<br><br>' + $$('.v-links a', main).map(function (a) { return '<a href="' + esc(a.href) + '" target="_blank" rel="noopener">' + esc(a.textContent) + '</a>'; }).join(' | ') + '</td></tr></table>';
     }
-    var slot = $('#ventures .venture.slot'), soon = $('#ventures .venture.soon');
+    var slot = $('#ventures .venture.slot'), soons = $$('#ventures .venture.soon');
     html += '<p>' + (slot ? '<b>' + esc(txt('h3', slot)) + '</b> ' + esc(txt('p', slot)) + ' <a href="#r-guest">' + esc(t('mail')) + '</a>' : '') + '</p>';
-    if (soon) html += '<p><b>' + esc(txt('h3', soon)) + '</b> ' + esc(txt('p', soon)) + (soon.href ? ' <a href="' + esc(soon.href) + '" target="_blank" rel="noopener">' + esc(txt('.mds-cta', soon) || soon.href) + '!</a>' : '') + '</p>';
+    soons.forEach(function (soon) { html += '<p><b>' + esc(txt('h3', soon)) + '</b> ' + esc(txt('p', soon)) + (soon.href ? ' <a href="' + esc(soon.href) + '" target="_blank" rel="noopener">' + esc(txt('.mds-cta, .sz-cta', soon) || soon.href) + '!</a>' : '') + '</p>'; });
 
     /* Lebenslauf */
     html += h('r-cv', t('cv'));

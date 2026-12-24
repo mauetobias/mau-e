@@ -1,7 +1,8 @@
-"""Liest die kommenden Events von cardcircle.eu und schreibt sie nach data/events.json.
+"""Liest die kommenden Events von CardCircle und schreibt sie nach data/events.json.
 
 Läuft täglich als GitHub Action. Nur Python-Standardbibliothek.
-Strategie: alle Eventfrog-Links der Startseite einsammeln, für jeden Link die
+Strategie: zuerst die öffentliche Eventliste der CardCircle-Seite (eigener Ticketshop
+seit November 2026). Klappt das nicht, der frühere Weg: alle Eventfrog-Links der Startseite einsammeln, für jeden Link die
 Eventfrog-Seite laden und die strukturierten Event-Daten (JSON-LD) auslesen.
 Klappt das nicht, wird der Text rund um den Link auf cardcircle.eu ausgewertet.
 Wenn gar nichts gefunden wird, bleibt die bestehende Datei unverändert.
@@ -13,7 +14,8 @@ import re
 import sys
 import urllib.request
 
-SITE = "https://cardcircle.eu/"
+SITE = "https://cardcircle.cc/"
+API = SITE + "api/index.php?a=s_events_pub"
 OUT = "data/events.json"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
       "Accept-Language": "de-DE,de;q=0.9", "Accept": "text/html,application/xhtml+xml"}
@@ -134,11 +136,51 @@ def from_site_text(page, link):
             "date": date.isoformat(), "time": time, "location": location}
 
 
+def clean_time(s):
+    """„19:00–23:00" → „19:00 bis 23:00 Uhr", „folgt" → leer."""
+    s = str(s or "").strip()
+    if not re.search(r"\d", s) or "folgt" in s.lower():
+        return ""
+    s = re.sub(r"\s*(?:–|—|-)\s*", " bis ", s)
+    return s if "uhr" in s.lower() else s + " Uhr"
+
+
+def from_api(raw, today):
+    """Kommende Events mit offenem Ticketverkauf. Entwürfe, Tests, Ligen und „Termin folgt" bleiben draußen."""
+    events = []
+    for e in json.loads(raw).get("events", []):
+        if not isinstance(e, dict) or any(e.get(k) for k in ("draft", "test", "tbd", "league")) or not e.get("shop"):
+            continue
+        date, slug, title = str(e.get("date", "")), str(e.get("slug", "")), str(e.get("title", "")).strip()
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) or not re.fullmatch(r"[A-Za-z0-9_-]+", slug) or not title or date < today:
+            continue
+        events.append({"title": title, "date": date, "time": clean_time(e.get("time")),
+                       "location": str(e.get("place") or "").strip(), "url": SITE + "app/#/event/" + slug})
+    return sorted(events, key=lambda e: (e["date"], e["time"]))
+
+
+def write(events, today):
+    data = {"source": SITE, "updated": today, "events": events[:5]}
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print(json.dumps(data, ensure_ascii=False, indent=2))
+
+
 def main():
+    try:
+        today = dt.date.today().isoformat()
+        events = from_api(get(API), today)
+        if events:
+            write(events, today)
+            return 0
+        print("Eventliste ohne kommende Events, versuche den früheren Weg.")
+    except Exception as e:
+        print("Eventliste nicht lesbar, versuche den früheren Weg:", e)
     try:
         page = get(SITE)
     except Exception as e:  # Seite nicht erreichbar: alte Daten behalten
-        print("cardcircle.eu nicht erreichbar:", e)
+        print("CardCircle-Seite nicht erreichbar:", e)
         return 0
     links = []
     for href in re.findall(r'href="(https://eventfrog\.[a-z]+/[^"]+)"', page):
@@ -184,11 +226,7 @@ def main():
             for k in ("title", "time", "location"):
                 if not e.get(k):
                     e[k] = o.get(k, "")
-    data = {"source": SITE, "updated": today, "events": events[:5]}
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-    print(json.dumps(data, ensure_ascii=False, indent=2))
+    write(events, today)
     return 0
 
 

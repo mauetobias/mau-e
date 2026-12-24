@@ -114,7 +114,8 @@ html[data-design="future"] .theme-switch:hover,
 html[data-design="future"] .design-switch:hover { background: rgba(212, 145, 63, .1); border-color: var(--f-acc); }
 html[data-design="future"] .design-switch { box-shadow: 0 0 18px -4px var(--f-acc-glow); border-color: rgba(212, 145, 63, .55); }
 html[data-design="future"] .menu-btn span { background: var(--f-ink); }
-@media (max-width: 760px) {
+@media (min-width: 900px) and (max-width: 979px) { html[data-design="future"] nav ul { gap: 14px; } html[data-design="future"] nav ul a { letter-spacing: .06em; } }
+@media (max-width: 899px) {
   html[data-design="future"] nav ul,
   html[data-design="future"][data-theme="dark"] nav ul {
     background: rgba(var(--f-bgc), .96); box-shadow: inset 0 -1px 0 var(--f-line), 0 24px 40px -20px #000;

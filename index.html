@@ -675,7 +675,7 @@
     [data-theme="dark"] .contact-form .form-note a { color: var(--amber); }
     [data-theme="dark"] footer { background: #141716; }
     [data-theme="dark"] .topbar.scrolled { background: rgba(31, 35, 33, .9); }
-    @media (max-width: 760px) { [data-theme="dark"] nav ul { background: rgba(31, 35, 33, .97); } }
+    @media (max-width: 899px) { [data-theme="dark"] nav ul { background: rgba(31, 35, 33, .97); } }
 
 
     /* ---------- Quiz ---------- */
@@ -885,7 +885,8 @@
     .contact-btns .li-btn { margin-top: 0; }
     .book-btn { background: var(--clay); color: var(--charcoal) !important; box-shadow: none !important; }
     .book-btn:hover { background: #e3a457 !important; }
-    @media (max-width: 820px) { .contact-btns { justify-content: center; } .cv-btn { margin-left: auto; margin-right: auto; } #stations .wrap > .cv-btn { display: flex; width: fit-content; } }
+    @media (max-width: 820px) { .contact-btns { justify-content: center; } #stations .wrap > .cv-btn { display: flex; width: fit-content; } }
+    @media (max-width: 700px) { .cv-btn { margin-left: auto; margin-right: auto; } }
 
     /* Platzhalter sichtbar markieren (vor dem Livegang entfernen) */
     .ph { background: rgba(127, 143, 122, .22); border-bottom: 2px dashed var(--sage); padding: 0 4px; border-radius: 4px; }
@@ -915,7 +916,8 @@
     .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
     .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
     .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-    @media (max-width: 760px) {
+    .logo, nav ul a { white-space: nowrap; }
+    @media (max-width: 899px) {
       nav { padding: 14px 0; }
       .topbar.scrolled nav { padding: 8px 0; }
       .menu-btn { display: block; }
@@ -933,7 +935,7 @@
       section { scroll-margin-top: 64px; }
     }
   </style>
-  <link rel="stylesheet" href="design-future.css?v=5">
+  <link rel="stylesheet" href="design-future.css?v=6">
   <link rel="stylesheet" href="design-retro.css?v=2">
   <link rel="stylesheet" href="design-orbit.css?v=2">
 </head>
@@ -1607,7 +1609,7 @@
     /* Sprungmarken: weich scrollen, ohne #wort in der Adresszeile */
     (function () {
       var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function topOf(id, el) { return id === 'top' ? 0 : el.getBoundingClientRect().top + window.scrollY - (window.innerWidth < 760 ? 58 : 66); }
+      function topOf(id, el) { return id === 'top' ? 0 : el.getBoundingClientRect().top + window.scrollY - (window.innerWidth < 900 ? 58 : 66); }
       function focusOn(el) { if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
       document.addEventListener('click', function (e) {
         var a = e.target.closest('a[href^="#"]'); if (!a) return;

@@ -216,6 +216,8 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .soon-dot, .skeleton i { animation: none !important; } }
+    [tabindex="-1"]:focus { outline: none; }
     body {
       background: var(--offwhite);
       color: var(--charcoal);
@@ -1604,16 +1606,30 @@
   <script>
     /* Sprungmarken: weich scrollen, ohne #wort in der Adresszeile */
     (function () {
+      var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function topOf(id, el) { return id === 'top' ? 0 : el.getBoundingClientRect().top + window.scrollY - (window.innerWidth < 760 ? 58 : 66); }
+      function focusOn(el) { if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
       document.addEventListener('click', function (e) {
         var a = e.target.closest('a[href^="#"]'); if (!a) return;
         var id = a.getAttribute('href').slice(1), el = id ? document.getElementById(id) : null;
         if (!el) return;
         e.preventDefault();
-        var y = id === 'top' ? 0 : el.getBoundingClientRect().top + window.scrollY - (window.innerWidth < 760 ? 58 : 66);
-        window.scrollTo({ top: y, behavior: 'smooth' });
+        window.scrollTo({ top: topOf(id, el), behavior: still ? 'instant' : 'smooth' });
+        focusOn(el);   /* Tastatur und Vorleseprogramme machen am Ziel weiter, nicht am angeklickten Link */
         if (location.hash) history.replaceState(null, '', location.pathname + location.search);
       });
-      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      /* Direktlinks wie mau-e.com/#contact: erst hinspringen, dann das #wort entfernen */
+      if (location.hash) {
+        var hid = location.hash.slice(1), hel = document.getElementById(hid), moved = false;
+        window.mauHash = hid;
+        history.replaceState(null, '', location.pathname + location.search);
+        if (hel) {
+          var jump = function () { if (!moved && hel.offsetParent) window.scrollTo({ top: topOf(hid, hel), behavior: 'instant' }); };
+          ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) { window.addEventListener(t, function () { moved = true; }, { passive: true, once: true }); });
+          jump();
+          window.addEventListener('load', function () { jump(); if (!moved && hel.offsetParent) focusOn(hel); setTimeout(jump, 400); setTimeout(jump, 1200); });   /* Galerie und Bilder verschieben die Höhe noch */
+        }
+      }
     })();
     (function () {
       var bar = document.getElementById('topbar');
@@ -1625,6 +1641,7 @@
       }
       menuBtn.addEventListener('click', function () { setMenu(!navList.classList.contains('open')); });
       navList.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && navList.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
       var about = document.getElementById('about'), heroEl = document.getElementById('top');
       var ridges = document.querySelectorAll('.hero .ridge'), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       var onScroll = function () {
@@ -1683,6 +1700,7 @@
       var ctx = cv.getContext('2d'), hero = cv.parentElement;
       var W, H, dpr, last = 0, t = 0, visible = true, mx = 0, my = 0, tmx = 0, tmy = 0, sy = 0;
       var N = 0, stars = [], SPEED = 0.07, FOV = 0.9;
+      var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;   /* dann ein stehendes Bild */
       var NEB = [
         { x: .78, y: .28, r: .55, c: '183,192,177', a: .14, sx: .021, sy: .017 },
         { x: .18, y: .62, r: .60, c: '95,111,99',   a: .38, sx: .015, sy: .023 },
@@ -1752,7 +1770,7 @@
         }
       }
       function frame(now) {
-        if (!visible) return;
+        if (!visible || still) return;
         var dt = last ? Math.min((now - last) / 1000, .05) : 0; last = now;
         t += dt; mx += (tmx - mx) * Math.min(1, dt * 2.5); my += (tmy - my) * Math.min(1, dt * 2.5);
         step(dt); draw(); requestAnimationFrame(frame);
@@ -1797,6 +1815,7 @@
     (function () {
       var tr = document.querySelector('.ticker-track'); if (!tr) return;
       tr.style.animation = 'none';
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       var SPEED = 45, x = 0, v = -SPEED, dir = -1, lastY = window.scrollY, last = 0;
       function onScroll() {
         var y = window.scrollY, dy = y - lastY; lastY = y;

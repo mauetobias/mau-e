@@ -1329,7 +1329,7 @@
             <details class="dl-help">
               <summary>Details und Installation</summary>
               <p>Ein kleines Android-Widget, entstanden aus eigenem Bedarf: damit ich immer weiß, wo ich finanziell gerade stehe, auch wenn Geld zwischen Konten wandert und Abbuchungen erst später kommen.</p>
-                <div class="side-video"> <video src="media/geldfluss-im-blick.mp4?v=2" poster="media/geldfluss-poster.jpg?v=2" autoplay muted loop playsinline preload="metadata" aria-label="Kurzes Video: So funktioniert Geldfluss im Blick"></video> </div>
+                <div class="side-video"> <video src="media/geldfluss-im-blick.mp4?v=2" data-poster="media/geldfluss-poster.jpg?v=2" muted loop playsinline preload="none" aria-label="Kurzes Video: So funktioniert Geldfluss im Blick"></video> </div>
               <p class="dl-how">So installierst du die App</p>
                 <ol>
                 <li>APK auf dem Android-Handy herunterladen und antippen.</li>
@@ -1546,15 +1546,28 @@
         imgs.forEach(function (im, k) {
           var f = document.createElement('figure');
           f.innerHTML = '<img loading="lazy" decoding="async" alt="">';
-          f.querySelector('img').src = im.src; f.querySelector('img').alt = im.alt || 'CardCircle';
+          f.querySelector('img').alt = im.alt || 'CardCircle'; f.querySelector('img').lang = 'de';
           track.appendChild(f); dots.appendChild(document.createElement('i'));
         });
         var figs = track.children, ds = dots.children;
+        /* Nur das sichtbare Bild und seine Nachbarn laden, nicht gleich alle 16 */
+        function load(n) { n = (n + figs.length) % figs.length; var im = figs[n].querySelector('img'); if (!im.getAttribute('src')) im.src = imgs[n].src; }
         function show(n) {
           i = (n + figs.length) % figs.length;
+          load(i); load(i + 1); load(i - 1);
           for (var k = 0; k < figs.length; k++) { figs[k].classList.toggle('on', k === i); ds[k].classList.toggle('on', k === i); }
         }
-        function auto() { clearInterval(timer); timer = setInterval(function () { show(i + 1); }, 4000); }
+        /* Weiterblättern nur, wenn die Galerie zu sehen ist; Pause beim Drüberfahren und bei Tastaturbedienung, aus bei „Bewegung reduzieren" */
+        var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, seen = true;
+        var hover = window.matchMedia && matchMedia('(hover: hover)').matches;
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(g);
+        function auto() {
+          clearInterval(timer); if (still) return;
+          timer = setInterval(function () {
+            if (document.hidden || !seen || (hover && g.matches(':hover')) || g.querySelector(':focus-visible')) return;
+            show(i + 1);
+          }, 4000);
+        }
         g.querySelector('.g-prev').addEventListener('click', function () { show(i - 1); auto(); });
         g.querySelector('.g-next').addEventListener('click', function () { show(i + 1); auto(); });
         var sx = null;
@@ -1922,8 +1935,9 @@
     mauMeta(meta, a.version, a.size, 9);
     if (sha && a.sha256) sha.textContent = a.sha256;
   }).catch(function () {});
-  // Raumklima: neueste Version direkt aus den GitHub-Releases (wird bei jedem Build automatisch neu)
-  fetch('https://api.github.com/repos/mauetobias/raumklima/releases/latest', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (a) {
+  // Raumklima: neueste Version direkt aus den GitHub-Releases (wird bei jedem Build automatisch neu).
+  // Erst abfragen, wenn die Karte in die Nähe kommt: beim Seitenaufruf selbst geht so keine Anfrage an api.github.com.
+  function raumklima() { fetch('https://api.github.com/repos/mauetobias/raumklima/releases/latest', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (a) {
     if (!a || !a.assets) return;
     var apk = a.assets.filter(function (x) { return /\.apk$/.test(x.name); })[0];
     if (!apk) return;
@@ -1932,7 +1946,23 @@
     if (dl) { dl.href = apk.browser_download_url; dl.dataset.version = v; }
     mauMeta(meta, v, (apk.size / 1048576).toFixed(1).replace('.', ',') + ' MB', 9);
     if (sha) sha.textContent = apk.digest ? apk.digest.replace('sha256:', '') : 'siehe GitHub-Release';
-  }).catch(function () {});
+  }).catch(function () {}); }
+  (function () {
+    var card = document.getElementById('rk-dl'); if (!card || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); raumklima(); } }, { rootMargin: '600px 0px' });
+    io.observe(card);
+  })();
+  // Erklärvideo: erst laden und abspielen, wenn „Details und Installation" aufgeklappt wird
+  (function () {
+    var v = document.querySelector('.side-video video'), d = v && v.closest('details'); if (!d) return;
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    d.addEventListener('toggle', function () {
+      if (!d.open) { v.pause(); return; }
+      if (!v.poster) v.poster = v.dataset.poster;
+      if (still) { v.controls = true; return; }
+      var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; });
+    });
+  })();
 </script>
 </body>
 </html>

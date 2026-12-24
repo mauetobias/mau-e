@@ -1073,7 +1073,7 @@
           <div class="v-body">
             <p class="v-role">Co-Founder &amp; CEO</p>
             <h3>CardCircle</h3>
-            <p class="v-text">Events und Community für Sammelkartenspiele in der Rhein-Neckar-Region. Magic: The Gathering und bald Lorcana, Riftbound, Pokémon und Co.</p>
+            <p class="v-text">Events und Community für Sammelkartenspiele in der Rhein-Neckar-Region. Magic: The Gathering und Lorcana, bald auch Riftbound, Pokémon und Co.</p>
             <div class="next-event" id="next-event" hidden>
               <div class="ne-date"><span class="ne-day"></span><span class="ne-mon"></span></div>
               <div class="ne-info">
@@ -1137,7 +1137,7 @@
               <a class="co-logo" href="https://cardcircle.cc" target="_blank" rel="noopener" title="CardCircle – Website öffnen"><img class="lt" src="img/cardcircle.svg?v=2" alt="Logo CardCircle" loading="lazy" decoding="async"><img class="dk" src="img/cardcircle-dark.svg?v=2" alt="Logo CardCircle" loading="lazy" decoding="async"></a>
               <h3>CardCircle</h3>
               <p class="role">Co-Founder &amp; CEO</p>
-              <p>Events und Community für Sammelkartenspiele in Mannheim und der Rhein-Neckar-Region: Drafts, Turniere, Prereleases und Community-Abende, dazu ein eigener Shop. Aktuell mit Fokus auf Magic: The Gathering, bald auch Lorcana, Riftbound, Pokémon und Co. Gerade schauen wir, wohin wir als Nächstes wachsen.</p>
+              <p>Events und Community für Sammelkartenspiele in Mannheim und der Rhein-Neckar-Region: Drafts, Turniere, Prereleases und Community-Abende, dazu ein eigener Shop. Aktuell mit Magic: The Gathering und Lorcana, bald auch Riftbound, Pokémon und Co. Gerade schauen wir, wohin wir als Nächstes wachsen.</p>
               <details>
                 <summary>Meine Aufgaben</summary>
               <ul class="facts">
@@ -1543,7 +1543,7 @@
   </footer>
 
   <script>
-    /* CardCircle-Galerie aus data/gallery.json (täglich von cardcircle.eu übernommen) */
+    /* CardCircle-Galerie aus data/gallery.json (täglich von CardCircle übernommen) */
     (function () {
       var g = document.getElementById('cc-gallery'); if (!g || !window.fetch) return;
       fetch('data/gallery.json?d=' + new Date().toISOString().slice(0, 10)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
@@ -1865,7 +1865,7 @@
       els.forEach(function (e, i) { e.style.transitionDelay = (e.classList.contains('card') || e.classList.contains('stat') ? (i % 4) * 90 : 0) + 'ms'; io.observe(e); });
     })();
   </script>
-  <script src="i18n.js?v=24"></script>
+  <script src="i18n.js?v=25"></script>
   <script>
     (function () {
       var el = document.getElementById('last-grown'); if (!el) return;

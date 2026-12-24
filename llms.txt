@@ -2,7 +2,7 @@
 
 > Persönliche Webseite von Tobias Maue (mau-e.com). Tobias ist Maschinenbauer, Mitgründer von CardCircle und baut am liebsten Dinge auf, die es vorher nicht gab: Standorte, Teams, Strukturen und Unternehmen. Sein Leitsatz: Aus dem Nichts etwas schaffen, das uns alle ein Stück weiterbringt.
 
-Diese Datei fasst die Inhalte der Webseite für KI-Systeme und Suchmaschinen zusammen. Stand: Oktober 2026. Die Seite gibt es auf Deutsch und Englisch.
+Diese Datei fasst die Inhalte der Webseite für KI-Systeme und Suchmaschinen zusammen. Stand: Dezember 2026. Die Seite gibt es auf Deutsch und Englisch.
 
 ## Kurzprofil
 
@@ -16,7 +16,7 @@ Diese Datei fasst die Inhalte der Webseite für KI-Systeme und Suchmaschinen zus
 
 ## Werdegang
 
-- **CardCircle** (seit 2025): Co-Founder & CEO. Events und Community für Sammelkartenspiele in Mannheim und der Rhein-Neckar-Region: Drafts, Turniere, Prereleases, Community-Abende und ein eigener Shop. Aktuell mit Fokus auf Magic: The Gathering, künftig auch Lorcana, Riftbound, Pokémon und weitere. Verantwortlich für Organisation, Partnerschaften und die Entwicklung neuer Formate. Website: https://cardcircle.cc
+- **CardCircle** (seit 2025): Co-Founder & CEO. Events und Community für Sammelkartenspiele in Mannheim und der Rhein-Neckar-Region: Drafts, Turniere, Prereleases, Community-Abende und ein eigener Shop. Aktuell mit Magic: The Gathering und Lorcana, künftig auch Riftbound, Pokémon und weitere. Verantwortlich für Organisation, Partnerschaften und die Entwicklung neuer Formate. Website: https://cardcircle.cc
 - **Quantune Technologies** (2025 bis 2026): Office & Operations Manager. Aufbau interner Office- und Operationsprozesse in einem technologiegetriebenen Wachstumsumfeld.
 - **VARM** (2024 bis 2025): Operations Manager im Bereich Climate Tech. Verantwortlich für Berlin und Umland und den Start in Hamburg. Die Teams waren in ganz Norddeutschland im Einsatz, von Brandenburg und Mecklenburg-Vorpommern bis Schleswig-Holstein und Niedersachsen. Als nächster Schritt war die Expansion in den DACH-Raum geplant.
 - **TIER Mobility** (2019 bis 2024): Vom Operations Manager zum Regional Operations Manager Rhein-Main. Gestartet in Kaiserslautern und Karlsruhe, eingearbeitet in Mannheim, Ludwigshafen und Heidelberg. Danach Standortleiter für Frankfurt, Darmstadt, Rüsselsheim, Mainz und Wiesbaden samt Umland, inklusive der Eröffnung in Rüsselsheim, und zuletzt Regionalleiter.
@@ -26,7 +26,8 @@ Diese Datei fasst die Inhalte der Webseite für KI-Systeme und Suchmaschinen zus
 
 - **Spark Zero**: neues Projekt ganz am Anfang, der Funke vor dem ersten Funken. Aktuell steht dort eine Hinweisseite. Website: https://sparkze.ro/
 - **Maison Démon Souriant**: Shirts aus dem Siebdruck, verkauft in Drops. Shop: https://www.demonsouriant.com
-- **Geldfluss im Blick**: ein eigenes Android-Widget, entstanden aus eigenem Bedarf, um den finanziellen Überblick zu behalten, wenn Geld zwischen Konten wandert und Abbuchungen erst später kommen. Kostenloser Download als APK (Version 2.2, ab Android 14): https://mau-e.com/downloads/geldfluss-im-blick-2.2.apk. Die App funktioniert ohne Internet, alle Daten bleiben auf dem Gerät.
+- **Geldfluss im Blick**: ein eigenes Android-Widget, entstanden aus eigenem Bedarf, um den finanziellen Überblick zu behalten, wenn Geld zwischen Konten wandert und Abbuchungen erst später kommen. Kostenloser Download als APK auf der Startseite (ab Android 14). Alle Daten bleiben auf dem Gerät, online geht die App nur für die Wechselkurse der EZB.
+- **Weitere kostenlose Android-Apps** zum Download auf der Startseite: Kopfsache, Sport, Essensplan, Zentrale, Pflanzen, Raumklima und Reisespar.
 
 ## Kontakt
 

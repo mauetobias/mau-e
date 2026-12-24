@@ -1,13 +1,20 @@
 {
-  "source": "https://cardcircle.eu/",
-  "updated": "2026-11-09",
+  "source": "https://cardcircle.cc/",
+  "updated": "2026-12-24",
   "events": [
     {
-      "title": "MTG Prerelease: STAR TREK",
-      "date": "2026-11-09",
+      "title": "MTG Booster Draft: Lorwyn Eclipsed",
+      "date": "2026-12-28",
+      "time": "18:30 bis 22:30 Uhr",
+      "location": "Kombinat",
+      "url": "https://cardcircle.cc/app/#/event/plan-kombinat-2026-12-28"
+    },
+    {
+      "title": "MTG Prerelease: Nauctis: Das Versunkene Reich",
+      "date": "2027-02-01",
       "time": "19:00 bis 23:00 Uhr",
       "location": "Kombinat",
-      "url": "https://eventfrog.de/de/p/freizeit-ausfluege/gaming/mtg-prerelease-star-trek-mannheim-7520077082937808284.html#tickets"
+      "url": "https://cardcircle.cc/app/#/event/plan-pre-2027-02-01"
     }
   ]
 }

@@ -181,8 +181,8 @@
   /* Direktlinks wie /#contact auch in dieser Ansicht */
   var HASH = { about: 'about', work: 'drive', ventures: 'ventures', stations: 'cv', more: 'projects', contact: 'guest' };
   window.addEventListener('load', function () {
-    var k = isR() && HASH[window.mauHash], n = k && box && box.querySelector('a[name="r-' + k + '"]');
-    if (n) setTimeout(function () { n.scrollIntoView(); }, 0);
+    var k = isR() && HASH[window.mauHash]; if (!k) return;
+    setTimeout(function () { var n = box && box.querySelector('a[name="r-' + k + '"]'); if (n) n.scrollIntoView(); }, 50);   /* nach dem Neuaufbau beim Laden */
   });
   document.addEventListener('designchange', function () { ensure(); if (isR()) scrollTo(0, 0); });
   document.addEventListener('langchange', function () { if (isR()) build(); });

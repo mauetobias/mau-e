@@ -251,6 +251,24 @@
     en: { title: document.title.replace('Datenschutz', 'Privacy').replace('Impressum', 'Legal notice').replace('Mitgründer, Maschinenbauer und Aufbauer', 'Co-founder, engineer and builder'), desc: 'Tobias Maue: mechanical engineer (DHBW Mannheim), co-founder of CardCircle and builder. Experience building locations and teams at TIER Mobility and VARM. Creating something from nothing that moves all of us forward.' }
   };
   var SEL = 'h1,h2,h3,h4,p,li,a,span,em,button,summary,strong,.section-label,.when,.eyebrow';
+  /* Beschriftungen für Vorleseprogramme und Tooltips */
+  var ATTR = {
+    'Menü öffnen': 'Open menu', 'Vorheriges Bild': 'Previous image', 'Nächstes Bild': 'Next image',
+    'Kurz in Zahlen': 'In short, in numbers', 'CardCircle Website': 'CardCircle website',
+    'Antippen: deine Entdeckungen anzeigen': 'Tap to see your discoveries',
+    'Kurzes Video: So funktioniert Geldfluss im Blick': 'Short video: how Geldfluss im Blick works'
+  };
+  function attrs(lang) {
+    ['aria-label', 'title'].forEach(function (a) {
+      document.querySelectorAll('body [' + a + ']').forEach(function (el) {
+        var key = 'data-de-' + a, v = el.getAttribute(a), de = el.getAttribute(key);
+        if (lang === 'en') {
+          var tr = ATTR[v] || (/ – Website öffnen$/.test(v) ? v.replace(' – Website öffnen', ': open website').replace('(heute Dott)', '(now Dott)') : '');
+          if (tr && de === null) { el.setAttribute(key, v); el.setAttribute(a, tr); }
+        } else if (de !== null) { el.setAttribute(a, de); el.removeAttribute(key); }
+      });
+    });
+  }
   function apply(lang) {
     document.querySelectorAll(SEL).forEach(function (el) {
       if (el.closest('svg,script,style')) return;
@@ -261,6 +279,7 @@
         el.innerHTML = el.dataset.de; delete el.dataset.de;
       }
     });
+    attrs(lang);
     document.documentElement.lang = lang;
     if (META[lang].title) document.title = META[lang].title;
     var md = document.querySelector('meta[name=description]'); if (md && META[lang].desc) md.content = META[lang].desc;

@@ -295,3 +295,9 @@ html[data-design="future"]:not([data-theme="dark"]) .theme-switch .moon,
 html[data-design="future"][data-theme="dark"] .theme-switch .sun { display: block; }
 
 html[data-design="future"][data-theme="light"].f-on .timeline > li { background: radial-gradient(120% 70% at 50% -10%, rgba(212, 145, 63, .2), transparent 60%), linear-gradient(180deg, rgba(243, 238, 230, .96), rgba(239, 234, 225, .92)); box-shadow: 0 30px 60px -34px rgba(62, 74, 67, .6); }
+
+/* Lesbarkeit im Hell-Modus: Zwischenüberschriften, Abschnitts-Labels, Zähler im Fuß */
+html[data-design="future"][data-theme="light"] .side-group { color: #3E4341; opacity: 1; }
+html[data-design="future"][data-theme="light"] .section-label { color: #6B410C; }
+html[data-design="future"][data-theme="light"] footer .egg-counter { color: #F0BE7C; }
+html[data-design="future"][data-theme="light"] .f-cue > span { color: #3E4341; }

@@ -27,7 +27,7 @@ html[data-design="retro"] #retro[hidden] { display: none; }
 #retro hr.r-rainbow { height: 6px; border: 0; background: linear-gradient(90deg, #F00, #F80, #FF0, #0C0, #00F, #80F, #F0F); }
 
 #retro .r-marquee { display: block; background: #000080; color: #FFFF00; font: bold 15px/1.8 "Courier New", Courier, monospace; padding: 2px 0; border: 2px inset #FFFFFF; }
-#retro .r-alt { display: block; color: #FF0000; font: bold 18px/1.6 "Comic Sans MS", "Comic Sans", cursive; margin: 8px 0 16px; }
+#retro .r-alt { display: block; color: #DD0000; font: bold 18px/1.6 "Comic Sans MS", "Comic Sans", cursive; margin: 8px 0 16px; }
 #retro .r-top td { padding: 6px 0; }
 #retro .r-h1 {
   font: bold 46px/1.1 "Times New Roman", Times, serif; margin: 10px 0 4px; color: #000080;
@@ -60,10 +60,10 @@ html[data-design="retro"] #retro[hidden] { display: none; }
 #retro .r-num { font-size: 34px; font-weight: bold; color: #008000; }
 #retro .r-list { padding-left: 22px; }
 #retro .r-list li { margin: 6px 0; list-style: square; }
-#retro .r-blink { color: #FF0000; font: bold 13px/1 Arial, Helvetica, sans-serif; animation: r-blink 1s steps(1) infinite; }
+#retro .r-blink { color: #DD0000; font: bold 13px/1 Arial, Helvetica, sans-serif; animation: r-blink 1s steps(1) infinite; }
 @keyframes r-blink { 50% { visibility: hidden; } }
 #retro .r-dig { font: bold 11px/1 Arial, sans-serif; background: #FFD700; border: 1px solid #000; padding: 2px 4px; }
-#retro .r-dl { font: bold 16px Arial, Helvetica, sans-serif; color: #FF0000; }
+#retro .r-dl { font: bold 16px Arial, Helvetica, sans-serif; color: #DD0000; }
 
 #retro .r-btn, #retro input[type=submit], #retro input[type=reset] {
   font: 13px/1 Arial, Helvetica, sans-serif; color: #000; background: #C0C0C0; cursor: pointer;
@@ -94,6 +94,9 @@ html[data-design="retro"] #retro[hidden] { display: none; }
   #retro .r-content { padding-left: 0; }
   #retro .r-table td, #retro .r-table th { font-size: 13px; }
   #retro .r-photo { width: 110px; }
+  #retro .r-construct { padding: 6px 4px; }
+  #retro .r-construct b { font-size: 16px; letter-spacing: 0; padding: 0 4px; }
+  #retro .r-sign { margin: 0 3px; }
   #retro textarea { width: 95%; }
 }
 @media (prefers-reduced-motion: reduce) { #retro .r-blink { animation: none; } }

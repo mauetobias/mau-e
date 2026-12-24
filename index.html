@@ -934,7 +934,7 @@
     }
   </style>
   <link rel="stylesheet" href="design-future.css?v=5">
-  <link rel="stylesheet" href="design-retro.css?v=1">
+  <link rel="stylesheet" href="design-retro.css?v=2">
   <link rel="stylesheet" href="design-orbit.css?v=2">
 </head>
 <body>
@@ -1876,7 +1876,7 @@
   <script src="analytics.js?v=2"></script>
   <script src="booking.js?v=1"></script>
   <script src="design.js?v=5"></script>
-  <script src="retro.js?v=3"></script>
+  <script src="retro.js?v=4"></script>
   <script src="orbit.js?v=2"></script>
   <script>
     (function () {
@@ -1896,6 +1896,7 @@
     if (mauMetas.indexOf(el) < 0) mauMetas.push(el);
     var en = window.LANG === 'en', sz = en ? String(size).replace(',', '.') : size;
     el.textContent = 'Version ' + v + ' · ' + sz + ' · ' + (en ? 'Android ' + minA + ' and up' : 'ab Android ' + minA);
+    document.dispatchEvent(new CustomEvent('appmeta'));
   }
   document.addEventListener('langchange', function () { mauMetas.forEach(function (el) { mauMeta(el, el._m.v, el._m.size, el._m.a); }); });
   // Immer die neueste Version der App: data/app.json wird bei jedem neuen Build automatisch aktualisiert

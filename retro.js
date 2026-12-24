@@ -68,10 +68,10 @@
     html += '<td class="r-content" valign="top">';
 
     /* Über mich */
-    var img = $('#about .portrait img');
+    var img = $('#about .portrait img'), webp = $('#about .portrait source[type="image/webp"]');
     html += h('r-about', t('about'));
     html += '<table cellpadding="4" cellspacing="0" border="0"><tr><td valign="top">' +
-      (img ? '<img class="r-photo" src="' + esc(img.currentSrc || img.src) + '" alt="Tobias Maue" width="150" border="3" align="left" hspace="10" vspace="4">' : '') +
+      (img ? '<img class="r-photo" src="' + esc(img.currentSrc || (webp && webp.getAttribute('srcset')) || img.src) + '" alt="Tobias Maue" width="150" height="188" border="3" align="left" hspace="10" vspace="4">' : '') +
       '<p><b><font size="+1">' + esc(txt('#about h2')) + '</font></b></p>' +
       $$('#about .about-text > p').map(function (p) { return '<p>' + esc(p.textContent.replace(/\s+/g, ' ').trim()) + '</p>'; }).join('') +
       '</td></tr></table>';
@@ -113,9 +113,10 @@
     /* Projekte */
     html += h('r-projects', t('projects'), t('new'));
     $$('#more .side-card:not(.side-next)').forEach(function (c) {
-      var dl = $('#app-dl', c);
-      html += '<p><b><font size="+1">' + esc(txt('h4', c)) + '</font></b><br>' + esc(txt('.side-body > p', c)) + '</p>' +
-        (dl ? '<p><a class="r-dl" href="' + esc(dl.getAttribute('href')) + '" download>' + esc(t('dl')) + '</a> <small>(' + esc(txt('#app-meta', c)) + ')</small></p>' : '');
+      var dl = $('.side-btn', c), meta = $('.dl-meta', c);
+      html += '<p><b><font size="+1">' + esc(txt('h4', c)) + '</font></b><br>' + esc(txt('.side-short', c)) + '</p>' +
+        (dl ? '<p><a class="r-dl" data-dl="' + esc(dl.id) + '" href="' + esc(dl.getAttribute('href')) + '" aria-label="' + esc(txt('h4', c) + ': ' + t('dl')) + '" download>' + esc(t('dl')) + '</a>' +
+          (meta ? ' <small>(<span data-meta="' + esc(meta.id) + '">' + esc(txt('.dl-meta', c)) + '</span>)</small>' : '') + '</p>' : '');
     });
     var soonCards = $$('#more .soon-card');
     if (soonCards.length) html += '<p><b>' + esc(t('soon')) + ':</b> ' + soonCards.map(function (c) { return esc(txt('h4', c)); }).join(', ') + ' <span class="r-dig">' + esc(t('build')) + '</span></p>';
@@ -126,9 +127,9 @@
     html += '<p>' + esc(t('guestP')) + '</p>';
     if (f) {
       html += '<form class="r-form" action="' + esc(f.getAttribute('action')) + '" method="POST"><table cellpadding="4" cellspacing="0" border="0">' +
-        '<tr><td>' + esc(t('name')) + ':</td><td><input type="text" name="name" size="30" required></td></tr>' +
-        '<tr><td>' + esc(t('email')) + ':</td><td><input type="email" name="email" size="30" required></td></tr>' +
-        '<tr><td valign="top">' + esc(t('msg')) + ':</td><td><textarea name="message" rows="6" cols="40" required></textarea></td></tr>' +
+        '<tr><td>' + esc(t('name')) + ':</td><td><input type="text" name="name" size="30" required autocomplete="name" aria-label="' + esc(t('name')) + '"></td></tr>' +
+        '<tr><td>' + esc(t('email')) + ':</td><td><input type="email" name="email" size="30" required autocomplete="email" aria-label="' + esc(t('email')) + '"></td></tr>' +
+        '<tr><td valign="top">' + esc(t('msg')) + ':</td><td><textarea name="message" rows="6" cols="40" required aria-label="' + esc(t('msg')) + '"></textarea></td></tr>' +
         '<tr><td></td><td><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="r-hp" aria-hidden="true"><input type="submit" class="r-btn" value="' + esc(t('sign')) + '"> <input type="reset" class="r-btn" value="' + esc(t('reset')) + '"></td></tr>' +
         '</table><p class="r-small">' + (($('.form-note', f) || {}).innerHTML || '') + '</p></form>';
     }
@@ -151,12 +152,13 @@
       '<p><a href="#r-top">[ ' + esc(t('top')) + ' ]</a></p></center>';
 
     box.innerHTML = '<a name="r-top"></a>' + html;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) $$('marquee', box).forEach(function (m) { if (m.stop) m.stop(); });
   }
 
   function ensure() {
     if (!isR()) { if (box) box.hidden = true; return; }
     if (!box) {
-      box = document.createElement('div'); box.id = 'retro';
+      box = document.createElement('div'); box.id = 'retro'; box.setAttribute('role', 'main');
       document.body.insertBefore(box, document.body.firstChild);
       box.addEventListener('click', function (e) {
         var b = e.target.closest('[data-act]'); if (b) {
@@ -170,6 +172,18 @@
     }
     box.hidden = false; build();
   }
+  /* Version und Download-Link kommen erst nach dem Aufbau aus data/*.json: nur diese Stellen nachziehen */
+  document.addEventListener('appmeta', function () {
+    if (!box) return;
+    $$('[data-dl]', box).forEach(function (a) { var o = document.getElementById(a.getAttribute('data-dl')); if (o) a.setAttribute('href', o.getAttribute('href')); });
+    $$('[data-meta]', box).forEach(function (s) { var o = document.getElementById(s.getAttribute('data-meta')); if (o) s.textContent = o.textContent; });
+  });
+  /* Direktlinks wie /#contact auch in dieser Ansicht */
+  var HASH = { about: 'about', work: 'drive', ventures: 'ventures', stations: 'cv', more: 'projects', contact: 'guest' };
+  window.addEventListener('load', function () {
+    var k = isR() && HASH[window.mauHash], n = k && box && box.querySelector('a[name="r-' + k + '"]');
+    if (n) setTimeout(function () { n.scrollIntoView(); }, 0);
+  });
   document.addEventListener('designchange', function () { ensure(); if (isR()) scrollTo(0, 0); });
   document.addEventListener('langchange', function () { if (isR()) build(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensure); else ensure();

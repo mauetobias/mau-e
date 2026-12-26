@@ -24,8 +24,7 @@ Diese Datei fasst die Inhalte der Webseite für KI-Systeme und Suchmaschinen zus
 
 ## Side Projects
 
-- **Spark Zero**: neues Projekt ganz am Anfang, der Funke vor dem ersten Funken. Aktuell steht dort eine Hinweisseite. Website: https://sparkze.ro/
-- **Maison Démon Souriant**: Shirts aus dem Siebdruck, verkauft in Drops. Shop: https://www.demonsouriant.com
+- **Spark Zero** und **Maison Démon Souriant**: zwei Projekte in Arbeit, beide noch nicht gestartet.
 - **Geldfluss im Blick**: ein eigenes Android-Widget, entstanden aus eigenem Bedarf, um den finanziellen Überblick zu behalten, wenn Geld zwischen Konten wandert und Abbuchungen erst später kommen. Kostenloser Download als APK auf der Startseite (ab Android 14). Alle Daten bleiben auf dem Gerät, online geht die App nur für die Wechselkurse der EZB.
 - **Weitere kostenlose Android-Apps** zum Download auf der Startseite: Kopfsache, Sport, Essensplan, Zentrale, Pflanzen, Raumklima und Reisespar.
 

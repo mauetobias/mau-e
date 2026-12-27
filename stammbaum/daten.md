@@ -11,7 +11,6 @@
 - Vater: Peter Maue
 - Mutter: Daniela Maue
 - Partner: Dennis Keller
-- Geheiratet: 29.07.2023
 
 ## Dennis Keller
 - Geschlecht: m
@@ -27,7 +26,6 @@
 - Geschlecht: m
 - Vater: Dennis Keller
 - Mutter: Jana Keller
-- Unsicher: Schreibweise, im Kalender steht „Oscar“
 
 ## Peter Maue
 - Geschlecht: m
@@ -35,9 +33,6 @@
 - Vater: Hans Dieter Maué
 - Mutter: Heidemarie Maué
 - Partner: Daniela Maue
-- Geheiratet: März 1996, Enkenbach-Alsenborn
-- Notiz: Hat wie Daniela einen Ahnen-Speicheltest gemacht. Ergebnis bei ihm: Verbindung zu Aussiedlern in Pennsylvania (Tobias, 26.12.2026).
-- Unsicher: Hochzeit am 8. oder 9. März 1996
 
 ## Daniela Maue
 - Geschlecht: w
@@ -46,7 +41,6 @@
 - Vater: Hans-Joachim Mariasz
 - Mutter: Gabi Mariasz
 - Partner: Peter Maue
-- Notiz: AncestryDNA (26.12.2026): Bayern und Westösterreich 21 %, Westliche Ukraine 16 %, Karpatenbecken 15 %, Westkarpatenbecken 7 %, Westliches Tschechien 6 %, Östliches Tschechien 5 %, Zentral- und Ostpolen 5 %, Nordostdeutschland 5 %, Kleinpolen 4 %, Frankreich 4 %, Rest je 1 bis 3 %. Gemeinschaften: Frühe Siedler in Pennsylvania, Süd-Zentral-Pennsylvania, Südliches zentrales Polen, Grenzregion Südwestpolen und Deutschland.
 
 ## Sandra Mariasz
 - Geschlecht: w
@@ -54,13 +48,11 @@
 - Vater: Hans-Joachim Mariasz
 - Mutter: Gabi Mariasz
 - Partner: Dirk Schneider; Kenneth Rudolph
-- Notiz: Mamas einzige Schwester. War mit Dirk Schneider verheiratet, trägt wieder ihren Mädchennamen, ist jetzt mit Kenneth Rudolph zusammen.
 
 ## Dirk Schneider
 - Geschlecht: m
 - Geboren: 04.10.
 - Partner: Sandra Mariasz
-- Notiz: Sandras früherer Mann, Vater von Tabea und Mira
 
 ## Kenneth Rudolph
 - Geschlecht: m
@@ -71,21 +63,18 @@
 - Geboren: 1997
 - Vater: Dirk Schneider
 - Mutter: Sandra Mariasz
-- Unsicher: ein Jahr jünger als Tobias, vielleicht auch drei Jahre (dann um 1999)
 
 ## Mira Schneider
 - Geschlecht: w
 - Geboren: 1999
 - Vater: Dirk Schneider
 - Mutter: Sandra Mariasz
-- Unsicher: drei Jahre jünger als Tobias, vielleicht auch fünf Jahre (dann um 2001)
 
 ## Markus Maue
 - Geschlecht: m
 - Geboren: 01.12.
 - Vater: Hans Dieter Maué
 - Mutter: Heidemarie Maué
-- Notiz: Papas einziger Bruder. War verheiratet, ist geschieden, hat eine Freundin in Thailand. Keine Kinder.
 
 ## Gabi Mariasz
 - Geschlecht: w
@@ -94,7 +83,6 @@
 - Vater: Josef Ottmann
 - Mutter: Agnes Ottmann
 - Partner: Hans-Joachim Mariasz
-- Notiz: Geschwister: Dieter, Veronika und zwei weitere, deren Namen noch fehlen.
 
 ## Josef Ottmann
 - Geschlecht: m
@@ -135,7 +123,6 @@
 - Geschlecht: m
 - Vater: Josef Ottmann
 - Mutter: Agnes Ottmann
-- Notiz: Jüngster Bruder von Oma Gabi, etwas älter als Tobias' Mutter Daniela. Von Tobias am 26.12.2026 bestätigt.
 
 ## Maxim Mariasch
 - Geschlecht: m
@@ -175,7 +162,6 @@
 - Vater: Josef Ottmann
 - Mutter: Agnes Ottmann
 - Partner: Gabi (Frau von Dieter)
-- Notiz: Bruder von Oma Gabi. Die drei Kinder Daniel, Julia und Kerstin sind aus seiner ersten Ehe, der Name der ersten Frau ist offen.
 
 ## Gabi (Frau von Dieter)
 - Geschlecht: w
@@ -190,7 +176,6 @@
 - Geschlecht: w
 - Vater: Dieter Ottmann
 - Partner: Patrick
-- Notiz: Drei Kinder, Namen noch offen
 
 ## Patrick
 - Geschlecht: m
@@ -199,7 +184,6 @@
 ## Kerstin
 - Geschlecht: w
 - Vater: Dieter Ottmann
-- Notiz: Dreimal verheiratet beziehungsweise gebunden, insgesamt fünf Kinder: zwei aus der ersten Beziehung, eins aus der zweiten, zwei aus der letzten. Namen noch offen.
 
 ## Veronika
 - Geschlecht: w
@@ -207,7 +191,6 @@
 - Vater: Josef Ottmann
 - Mutter: Agnes Ottmann
 - Partner: Jürgen
-- Notiz: Schwester von Oma Gabi
 
 ## Jürgen
 - Geschlecht: m
@@ -218,12 +201,10 @@
 - Vater: Jürgen
 - Mutter: Veronika
 - Partner: Kevin
-- Notiz: War mit Kevin verheiratet, ist inzwischen mit jemand anderem verheiratet, Name noch offen.
 
 ## Kevin
 - Geschlecht: m
 - Partner: Nicole
-- Notiz: Früherer Mann von Nicole
 
 ## Logan
 - Geschlecht: m
@@ -239,7 +220,6 @@
 - Geschlecht: m
 - Vater: Jürgen
 - Mutter: Veronika
-- Notiz: Alleinstehend
 
 ## Elisabeth Charlotte Mariasz
 - Geschlecht: w
@@ -262,16 +242,12 @@
 - Geschlecht: m
 - Vater: Genek Mariasz
 - Mutter: Elisabeth Charlotte Mariasz
-- Notiz: Bruder von Opa Hans-Joachim. Nicht identisch mit Harald Claus (Tobias, 26.12.2026).
-- Unsicher: Charlie ist vermutlich ein Rufname, Geburtsjahr offen
 
 ## Harald Claus Mariasz
 - Geschlecht: m
 - Geboren: 1949
 - Vater: Genek Mariasz
 - Mutter: Elisabeth Charlotte Mariasz
-- Notiz: Ältester bekannter Sohn, in der IRO-Akte vom 23.10.1950 als einziges Kind geführt. Geburtsurkunde Nr. 11/49 vom 26.09.1950, Standesamt Mörsfeld. Tobias kennt ihn bisher nicht, er ist nicht Charlie.
-- Unsicher: ob noch am Leben, Kontakt besteht offenbar nicht
 
 ## Hans-Joachim Mariasz
 - Geschlecht: m
@@ -279,7 +255,6 @@
 - Vater: Genek Mariasz
 - Mutter: Elisabeth Charlotte Mariasz
 - Partner: Gabi Mariasz
-- Notiz: Genannt Hans. Hat außer Charlie mindestens eine Schwester, Name noch offen. Halter von Tobias' Golf.
 
 ## Hans Dieter Maué
 - Geschlecht: m
@@ -287,16 +262,69 @@
 - Vater: Karl Maué
 - Mutter: Mathilde Maué
 - Partner: Heidemarie Maué
-- Geheiratet: 03.09.1971, Kaiserslautern
 
 ## Heidemarie Maué
 - Geschlecht: w
 - Geburtsname: Christmann
 - Geboren: 15.11.1941, Kaiserslautern
 - Gestorben: Sommer 2015
+- Vater: Johann Christmann
+- Mutter: Amalia Christmann
 - Partner: Hans Dieter Maué
 - Notiz: Genannt Heidi, mit vollem Namen Heidemarie Karoline. Geburtsdatum, Geburtsort und Geburtsname sind durch ihren Personalausweis belegt, den Tobias am 27.12.2026 in Händen hatte. Damit ist geklärt, dass Christmann ihr Geburtsname ist und nicht der Name aus der ersten Ehe. Geboren wurde sie in Kaiserslautern, also nicht selbst in Rumänien. Familie kommt aus Richtung Rumänien, wahrscheinlich über ihre Mutter (Tobias, 26.12.2026). War vor Hans Dieter schon einmal verheiratet und lebte dafür in Kanada (Tobias, 26.12.2026). Gestorben, als Tobias zwischen der 12. und 13. Klasse im Urlaub war.
-- Unsicher: Name des ersten Mannes, Zeitraum in Kanada, ob es Kinder aus der ersten Ehe gibt. Ihre Eltern sind noch nicht bekannt, gesucht wird ein Christmann-Haushalt in Kaiserslautern um 1941.
+- Unsicher: Name des ersten Mannes, Zeitraum in Kanada, ob es Kinder aus der ersten Ehe gibt.
+
+## Johann Christmann
+- Geschlecht: m
+- Partner: Amalia Christmann
+- Notiz: Vater von Oma Heidi (Tobias, 27.12.2026). Im Adressbuch Kaiserslautern 1936 stehen sechs Männer dieses Namens, welcher er ist, ist noch offen.
+- Unsicher: Beruf, Adresse und Lebensdaten fehlen
+
+## Amalia Christmann
+- Geschlecht: w
+- Partner: Johann Christmann
+- Notiz: Mutter von Oma Heidi (Tobias, 27.12.2026).
+- Unsicher: Der Geburtsname ist nur nach Gehör überliefert, ausgesprochen etwa wie „Monsieur“, Schreibweise offen
+
+## Gertrud Weber
+- Geschlecht: w
+- Geburtsname: Christmann
+- Lebt: unbekannt
+- Vater: Johann Christmann
+- Mutter: Amalia Christmann
+
+## Hermann Christmann
+- Geschlecht: m
+- Lebt: unbekannt
+- Vater: Johann Christmann
+- Mutter: Amalia Christmann
+
+## Lili Egbert
+- Geschlecht: w
+- Geburtsname: Christmann
+- Lebt: unbekannt
+- Vater: Johann Christmann
+- Mutter: Amalia Christmann
+
+## Mathilde Mast
+- Geschlecht: w
+- Geburtsname: Christmann
+- Lebt: unbekannt
+- Vater: Johann Christmann
+- Mutter: Amalia Christmann
+
+## Fritz Christmann
+- Geschlecht: m
+- Lebt: unbekannt
+- Vater: Johann Christmann
+- Mutter: Amalia Christmann
+
+## Helma Schneider
+- Geschlecht: w
+- Geburtsname: Christmann
+- Lebt: unbekannt
+- Vater: Johann Christmann
+- Mutter: Amalia Christmann
 
 ## Hermann August Maué
 - Geschlecht: m
@@ -312,12 +340,13 @@
 - Mutter: Magdalena Maué
 - Partner: Mathilde Maué
 - Geheiratet: um 1925 bis 1930, Horschbach
-- Notiz: Sein Schlußzeugnis der Werktagschule vom 18.04.1912 liegt im Familienbesitz. Darin: geboren am 17. März 1899 zu Morlautern im Bezirksamt Kaiserslautern, Religion protestantisch, Heimatrecht in Morlautern, Vater Adam, Beruf Taglöhner. Er ging vom 1. Mai 1905 bis 30. April 1912 sieben Jahre in Morlautern zur Schule, zuletzt in der VII. Klasse, und wurde mit der Hauptnote III entlassen, also genügend. Sein Fleiß war gut, sein Betragen sehr lobenswert, seine Anlagen genügend. Am besten war er in Religion, Geschichte, Lesen und Rechnen mit je 2½, schwächer in Aufsatz, Rechtschreiben und Schönschreiben mit 3. Danach war er noch drei Jahre zur Sonntagschule verpflichtet. Unterschrieben von Lehrer August Schneider. Der Name steht dort in lateinischer Schrift klar mit Akzent als Maué.
+- Notiz: Von Beruf Mechaniker. Sein Arbeitsbuch des Deutschen Reichs liegt im Familienbesitz, ausgestellt nach dem Gesetz vom 26.02.1935 vom Arbeitsamt Kaiserslautern. Daraus seine Berufsbiografie: Lehre vom 1. Mai 1912 bis 30. April 1915 als Mechaniker in einer mechanischen Werkstätte in Kaiserslautern, Gesellenprüfung 1915. Als Fachausbildung sind Mechaniker- und Schlosserarbeiten sowie Reparaturen an Zentrifugen eingetragen. Am 21.12.1939 wurde ihm der Führerschein Klasse 3 nachgetragen. Zum Zeitpunkt der Ausstellung war er verheiratet und hatte ein minderjähriges Kind, Wohnort Morlautern. Bemerkenswert: Seine Lehre begann am 1. Mai 1912, nur einen Tag nachdem er am 30. April die Schule verlassen hatte. Der Sohn eines Taglöhners wurde damit Facharbeiter. Auch sein Schlußzeugnis der Werktagschule vom 18.04.1912 liegt im Familienbesitz. Darin: geboren am 17. März 1899 zu Morlautern im Bezirksamt Kaiserslautern, Religion protestantisch, Heimatrecht in Morlautern, Vater Adam, Beruf Taglöhner. Er ging vom 1. Mai 1905 bis 30. April 1912 sieben Jahre in Morlautern zur Schule, zuletzt in der VII. Klasse, und wurde mit der Hauptnote III entlassen, also genügend. Er lernte laut Zeugnis mit großem Fleiß, sein Betragen war sehr lobenswert, seine Anlagen genügend. Am besten war er in Religion, Geschichte, Lesen und Rechnen mit je 2½, schwächer in Aufsatz, Rechtschreiben und Schönschreiben mit 3. Danach war er noch drei Jahre zur Sonntagschule verpflichtet. Unterschrieben von Lehrer August Schneider. Der Name steht dort in lateinischer Schrift klar mit Akzent als Maué.
 - Unsicher: Hochzeitsort laut Opa „Horchbach“, vermutlich Horschbach
 
 ## Mathilde Maué
 - Geschlecht: w
 - Geburtsname: Dick
+- Geboren: 09.02.1904
 - Partner: Karl Maué
 
 ## August Maué
@@ -345,7 +374,7 @@
 - Mutter: Barbara Maué
 - Partner: Magdalena Maué
 - Geheiratet: 21.10.1892, Morlautern
-- Notiz: Getauft am 08.09.1867 in Heimkirchen (evangelisch). Geschwister: Barbara (1870), Johannes (1873), Charlotte (1878) und August (1884 bis 1886). Quellen: Familienbuch Wörsbach und Heiratsregister (Geneanet, FamilySearch). Seine Kennkarte des Deutschen Reichs liegt im Familienbesitz, ausgestellt vom Landrat des Kreises Kaiserslautern am 15.07.1940, gültig bis 15.07.1945, mit Lichtbild und beiden Zeigefingerabdrücken. Darin bestätigt: geboren am 22. August 1867 in Wörsbach. Als unveränderliches Kennzeichen ist eingetragen, dass ihm der Ringfinger der rechten Hand fehlt. Das Foto zeigt ihn mit 72 Jahren im Anzug mit Krawatte und Schnurrbart. 1899 war er laut Karls Schulzeugnis Taglöhner in Morlautern.
+- Notiz: Getauft am 08.09.1867 in Heimkirchen (evangelisch). Geschwister: Barbara (1870), Johannes (1873), Charlotte (1878) und August (1884 bis 1886). Quellen: Familienbuch Wörsbach und Heiratsregister (Geneanet, FamilySearch). Seine Kennkarte des Deutschen Reichs liegt im Familienbesitz, ausgestellt vom Landrat des Kreises Kaiserslautern am 15.07.1940, gültig bis 15.07.1945, mit Lichtbild und beiden Zeigefingerabdrücken. Darin bestätigt: geboren am 22. August 1867 in Wörsbach. Als unveränderliches Kennzeichen ist eingetragen, dass ihm der Ringfinger der rechten Hand fehlt. Das Foto zeigt ihn mit 72 Jahren im Anzug mit Krawatte und Schnurrbart. 1912 war er laut Karls Schulzeugnis Taglöhner.
 - Unsicher: Die Verbindung ist jetzt sehr gut abgesichert. Karls Schulzeugnis nennt als Vater einen Adam mit Heimatrecht in Morlautern, Adams eigene Kennkarte belegt Geburtsdatum und Geburtsort, und seine Heirat 1892 fand in Morlautern statt. Ein letzter formaler Beleg wäre die Geburtsurkunde von Karl.
 
 ## Magdalena Maué

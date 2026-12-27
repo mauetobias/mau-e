@@ -9,7 +9,7 @@ export function parse(src) {
     const l = raw.trim();
     let m;
     if ((m = l.match(/^##\s+(.+)$/))) { p = { name: m[1].trim(), f: {} }; if (by.has(p.name)) p = by.get(p.name); else { list.push(p); by.set(p.name, p); } }
-    else if (p && (m = l.match(/^[-*]\s*([^:]+):\s*(.+)$/))) p.f[m[1].trim().toLowerCase()] = m[2].trim();
+    else if (p && (m = l.match(/^[-*]\s*([^:]+):\s*(.+)$/))) { const k = m[1].trim().toLowerCase(), v = m[2].trim(); p.f[k] = p.f[k] && (k === "notiz" || k === "unsicher") ? p.f[k] + " " + v : v; }   // mehrere Notizen gehören zusammen
   }
   const ghost = (n) => { if (!by.has(n)) { const g = { name: n, f: {} }; list.push(g); by.set(n, g); } return by.get(n); };
   for (const x of [...list]) {

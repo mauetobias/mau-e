@@ -272,8 +272,14 @@
 ## Johann Christmann
 - Geschlecht: m
 - Partner: Amalia Christmann
-- Notiz: Vater von Oma Heidi (Tobias, 27.12.2026). Im Adressbuch Kaiserslautern 1936 stehen sechs Männer dieses Namens, welcher er ist, ist noch offen.
-- Unsicher: Beruf, Adresse und Lebensdaten fehlen
+- Notiz: Vater von Oma Heidi, hatte wohl Orthopäde gelernt und in der Birnstraße 19 gewohnt (Tobias, 27.12.2026). Beides bestätigt das Adressbuch Kaiserslautern: 1934 steht unter Birnstraße 19 „Hans, Orthopäd.“, 1936 „Hans, Mechaniker, Birnstr. 19“. Er wurde also Hans genannt und war vermutlich Orthopädiemechaniker.
+- Unsicher: Lebensdaten fehlen
+
+## Friedrich Christmann (Birnstraße)
+- Geschlecht: m
+- Lebt: nein
+- Notiz: Eisendreher und Eigentümer des Hauses Birnstraße 19, in dem auch Johann (Hans) Christmann wohnte. Seine Frau führte dort 1934 eine Milchhandlung. 1936 steht er als Fritz im Adressbuch. Quelle: Adressbuch Kaiserslautern 1934 und 1936.
+- Unsicher: Vermutlich der Vater von Johann, denkbar ist auch ein Bruder. Nicht belegt.
 
 ## Amalia Christmann
 - Geschlecht: w

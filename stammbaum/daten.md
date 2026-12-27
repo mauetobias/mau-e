@@ -292,11 +292,11 @@
 ## Heidemarie Maué
 - Geschlecht: w
 - Geburtsname: Christmann
-- Geboren: 15.11.
+- Geboren: 15.11.1941, Kaiserslautern
 - Gestorben: Sommer 2015
 - Partner: Hans Dieter Maué
-- Notiz: Genannt Heidi. Familie kommt aus Richtung Rumänien, wahrscheinlich über ihre Mutter (Tobias, 26.12.2026). War vor Hans Dieter schon einmal verheiratet und lebte dafür in Kanada (Tobias, 26.12.2026). Gestorben, als Tobias zwischen der 12. und 13. Klasse im Urlaub war.
-- Unsicher: Name des ersten Mannes, Zeitraum in Kanada, ob es Kinder aus der ersten Ehe gibt, und ob Christmann ihr Geburtsname oder der erste Ehename ist
+- Notiz: Genannt Heidi, mit vollem Namen Heidemarie Karoline. Geburtsdatum, Geburtsort und Geburtsname sind durch ihren Personalausweis belegt, den Tobias am 27.12.2026 in Händen hatte. Damit ist geklärt, dass Christmann ihr Geburtsname ist und nicht der Name aus der ersten Ehe. Geboren wurde sie in Kaiserslautern, also nicht selbst in Rumänien. Familie kommt aus Richtung Rumänien, wahrscheinlich über ihre Mutter (Tobias, 26.12.2026). War vor Hans Dieter schon einmal verheiratet und lebte dafür in Kanada (Tobias, 26.12.2026). Gestorben, als Tobias zwischen der 12. und 13. Klasse im Urlaub war.
+- Unsicher: Name des ersten Mannes, Zeitraum in Kanada, ob es Kinder aus der ersten Ehe gibt. Ihre Eltern sind noch nicht bekannt, gesucht wird ein Christmann-Haushalt in Kaiserslautern um 1941.
 
 ## Hermann August Maué
 - Geschlecht: m

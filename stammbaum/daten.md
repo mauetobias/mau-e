@@ -266,7 +266,7 @@
 - Vater: Johann Christmann
 - Mutter: Amalia Christmann
 - Partner: Hans Dieter Maué
-- Notiz: Genannt Heidi, mit vollem Namen Heidemarie Karoline. Geburtsdatum, Geburtsort und Geburtsname sind durch ihren Personalausweis belegt, den Tobias am 27.12.2026 in Händen hatte. Damit ist geklärt, dass Christmann ihr Geburtsname ist und nicht der Name aus der ersten Ehe. Geboren wurde sie in Kaiserslautern, also nicht selbst in Rumänien. Familie kommt aus Richtung Rumänien, wahrscheinlich über ihre Mutter (Tobias, 26.12.2026). War vor Hans Dieter schon einmal verheiratet und lebte dafür in Kanada (Tobias, 26.12.2026). Gestorben, als Tobias zwischen der 12. und 13. Klasse im Urlaub war.
+- Notiz: Genannt Heidi, mit vollem Namen Heidemarie Karoline. Auf ihrem Grabstein steht „Maué, Heidemarie 1941 – 2015“, mit Akzent. Geburtsdatum, Geburtsort und Geburtsname sind durch ihren Personalausweis belegt, den Tobias am 27.12.2026 in Händen hatte. Damit ist geklärt, dass Christmann ihr Geburtsname ist und nicht der Name aus der ersten Ehe. Geboren wurde sie in Kaiserslautern, also nicht selbst in Rumänien. Familie kommt aus Richtung Rumänien, wahrscheinlich über ihre Mutter (Tobias, 26.12.2026). War vor Hans Dieter schon einmal verheiratet und lebte dafür in Kanada (Tobias, 26.12.2026). Gestorben, als Tobias zwischen der 12. und 13. Klasse im Urlaub war.
 - Unsicher: Name des ersten Mannes, Zeitraum in Kanada, ob es Kinder aus der ersten Ehe gibt.
 
 ## Johann Christmann

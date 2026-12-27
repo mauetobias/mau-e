@@ -112,7 +112,7 @@ function zeig(p) {
   if (f.unsicher) h += `<div class="unsicher"><b>Noch nicht belegt:</b> ${esc(f.unsicher)}</div>`;
   if (fehlt.length) h += `<div class="unsicher"><b>Hier fehlt noch:</b> ${esc(fehlt.join(", "))}</div>`;
 
-  const frei = !p.dad && !p.mom && !p.mates.length && !p.kids.length;
+  const frei = (L.loose || []).includes(p);   // steht noch neben dem Baum, nicht darin
   h += `<div class="bt">${frei ? "Kennst du die Person?" : "Weißt du etwas dazu?"}</div>`
     + `<div class="hint">${frei
       ? "Wir haben den Namen in alten Unterlagen gefunden, wissen aber nicht, zu wem er gehört. Schon \"das war ein Bruder von …\" bringt uns weiter."

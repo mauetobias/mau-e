@@ -388,6 +388,40 @@
 - Notiz: Geschwister: Elisabeth, Heinrich (1872) und Katharina (1877). Quelle: Stammbaum agalambos auf Geneanet, dort mit Tauf- und Heiratsregistern belegt.
 - Unsicher: Tag offen, im Heiratseintrag steht der 29.09.1869, im Taufeintrag der 17.09.1869. Die früher vermutete Magdalena aus Schallodenbach (1875) ist eine andere.
 
+## Barbara Maué (1870)
+- Geschlecht: w
+- Geburtsname: Maué
+- Geboren: 1870
+- Vater: Johannes Maué
+- Mutter: Barbara Maué
+- Notiz: Schwester von Adam. Quelle: Familienbuch Wörsbach.
+- Unsicher: Ehename und Verbleib offen
+
+## Johannes Maué (1873)
+- Geschlecht: m
+- Geboren: 1873
+- Vater: Johannes Maué
+- Mutter: Barbara Maué
+- Notiz: Bruder von Adam. Quelle: Familienbuch Wörsbach.
+- Unsicher: Verbleib offen
+
+## Charlotte Maué (1878)
+- Geschlecht: w
+- Geburtsname: Maué
+- Geboren: 1878
+- Vater: Johannes Maué
+- Mutter: Barbara Maué
+- Notiz: Schwester von Adam. Quelle: Familienbuch Wörsbach.
+- Unsicher: Ehename und Verbleib offen
+
+## August Maué (1884)
+- Geschlecht: m
+- Geboren: 1884
+- Gestorben: 1886
+- Vater: Johannes Maué
+- Mutter: Barbara Maué
+- Notiz: Bruder von Adam, starb als kleines Kind. Quelle: Familienbuch Wörsbach.
+
 ## Johannes Maué
 - Geschlecht: m
 - Geboren: 05.08.1837, Wörsbach

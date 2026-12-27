@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Familie Maué</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="head">
+  <h1>Familie <span class="ak">Maué</span></h1>
+  <span class="grow"></span>
+  <div class="tools" id="tools" hidden>
+    <button class="chip ich" id="wer" type="button">Wer bin ich?</button>
+    <button class="chip" id="linie" type="button" aria-pressed="false">Nur direkte Linie</button>
+    <button class="chip" id="alt" type="button" aria-pressed="true" hidden></button>
+    <span class="zoomg">
+      <button class="chip" id="zumir" type="button">Zu mir</button>
+      <button class="chip" id="ganz" type="button">Ganz</button>
+      <button class="chip" id="minus" type="button" aria-label="Kleiner">−</button>
+      <button class="chip" id="plus" type="button" aria-label="Größer">＋</button>
+    </span>
+  </div>
+</header>
+<div class="key" id="keyrow" hidden></div>
+<p id="state" style="padding:0 20px;color:var(--muted)">Lade …</p>
+<div class="stage" id="stage" hidden>
+  <div class="view" id="view" tabindex="0">
+    <div id="size"><div id="bands"></div><div id="canvas"></div></div>
+  </div>
+  <div class="gens" id="gens"></div>
+  <aside class="info" id="info" hidden></aside>
+</div>
+<div class="fuss" id="fuss"></div>
+<script type="module" src="app.js"></script>
+<script>window.STAND = "__STAND__";</script>
+</body>
+</html>

@@ -24,4 +24,8 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
+# Private Familienseite, bitte nicht indexieren
+User-agent: *
+Disallow: /stammbaum/
+
 Sitemap: https://mau-e.com/sitemap.xml

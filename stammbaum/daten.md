@@ -307,11 +307,12 @@
 
 ## Karl Maué
 - Geschlecht: m
-- Geboren: 17.03.1899, Kaiserslautern
+- Geboren: 17.03.1899, Morlautern
 - Vater: Adam Maué
 - Mutter: Magdalena Maué
 - Partner: Mathilde Maué
 - Geheiratet: um 1925 bis 1930, Horschbach
+- Notiz: Sein Schlußzeugnis der Werktagschule vom 18.04.1912 liegt im Familienbesitz. Darin: geboren am 17. März 1899 zu Morlautern im Bezirksamt Kaiserslautern, Religion protestantisch, Heimatrecht in Morlautern, Vater Adam, Beruf Taglöhner. Er ging vom 1. Mai 1905 bis 30. April 1912 sieben Jahre in Morlautern zur Schule, zuletzt in der VII. Klasse, und wurde mit der Hauptnote III entlassen, also genügend. Sein Fleiß war gut, sein Betragen sehr lobenswert, seine Anlagen genügend. Am besten war er in Religion, Geschichte, Lesen und Rechnen mit je 2½, schwächer in Aufsatz, Rechtschreiben und Schönschreiben mit 3. Danach war er noch drei Jahre zur Sonntagschule verpflichtet. Unterschrieben von Lehrer August Schneider. Der Name steht dort in lateinischer Schrift klar mit Akzent als Maué.
 - Unsicher: Hochzeitsort laut Opa „Horchbach“, vermutlich Horschbach
 
 ## Mathilde Maué
@@ -344,8 +345,8 @@
 - Mutter: Barbara Maué
 - Partner: Magdalena Maué
 - Geheiratet: 21.10.1892, Morlautern
-- Notiz: Getauft am 08.09.1867 in Heimkirchen (evangelisch). Geschwister: Barbara (1870), Johannes (1873), Charlotte (1878) und August (1884 bis 1886). Quellen: Familienbuch Wörsbach und Heiratsregister (Geneanet, FamilySearch).
-- Unsicher: Name, Ehefrau, Herkunft und Hochzeitsort passen genau, letzter Beweis wäre die Geburtsurkunde von Karl
+- Notiz: Getauft am 08.09.1867 in Heimkirchen (evangelisch). Geschwister: Barbara (1870), Johannes (1873), Charlotte (1878) und August (1884 bis 1886). Quellen: Familienbuch Wörsbach und Heiratsregister (Geneanet, FamilySearch). Seine Kennkarte des Deutschen Reichs liegt im Familienbesitz, ausgestellt vom Landrat des Kreises Kaiserslautern am 15.07.1940, gültig bis 15.07.1945, mit Lichtbild und beiden Zeigefingerabdrücken. Darin bestätigt: geboren am 22. August 1867 in Wörsbach. Als unveränderliches Kennzeichen ist eingetragen, dass ihm der Ringfinger der rechten Hand fehlt. Das Foto zeigt ihn mit 72 Jahren im Anzug mit Krawatte und Schnurrbart. 1899 war er laut Karls Schulzeugnis Taglöhner in Morlautern.
+- Unsicher: Die Verbindung ist jetzt sehr gut abgesichert. Karls Schulzeugnis nennt als Vater einen Adam mit Heimatrecht in Morlautern, Adams eigene Kennkarte belegt Geburtsdatum und Geburtsort, und seine Heirat 1892 fand in Morlautern statt. Ein letzter formaler Beleg wäre die Geburtsurkunde von Karl.
 
 ## Magdalena Maué
 - Geschlecht: w

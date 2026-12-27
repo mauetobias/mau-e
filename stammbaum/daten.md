@@ -44,14 +44,12 @@
 
 ## Sandra Mariasz
 - Geschlecht: w
-- Geboren: 03.05.
 - Vater: Hans-Joachim Mariasz
 - Mutter: Gabi Mariasz
 - Partner: Dirk Schneider; Kenneth Rudolph
 
 ## Dirk Schneider
 - Geschlecht: m
-- Geboren: 04.10.
 - Partner: Sandra Mariasz
 
 ## Kenneth Rudolph
@@ -72,14 +70,12 @@
 
 ## Markus Maue
 - Geschlecht: m
-- Geboren: 01.12.
 - Vater: Hans Dieter Maué
 - Mutter: Heidemarie Maué
 
 ## Gabi Mariasz
 - Geschlecht: w
 - Geburtsname: Ottmann
-- Geboren: 06.09.
 - Vater: Josef Ottmann
 - Mutter: Agnes Ottmann
 - Partner: Hans-Joachim Mariasz
@@ -251,7 +247,6 @@
 
 ## Hans-Joachim Mariasz
 - Geschlecht: m
-- Geboren: 24.08.
 - Vater: Genek Mariasz
 - Mutter: Elisabeth Charlotte Mariasz
 - Partner: Gabi Mariasz

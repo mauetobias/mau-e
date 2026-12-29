@@ -102,7 +102,7 @@ function zeig(p) {
 
   if (fehlt.length) h += `<div class="unsicher"><b>Hier fehlt noch:</b> ${esc(fehlt.join(", "))}</div>`;
   const plus = [!p.dad && !verdeckt(p, "Vater") && ["vater", "Vater"], !p.mom && !verdeckt(p, "Mutter") && ["mutter", "Mutter"], ["partner", "Partner"], ["kind", "Kind"], (p.dad || p.mom) && ["geschwister", "Geschwister"]].filter(Boolean);
-  h += `<div class="bt">Mitmachen</div><div class="hint">Jede Kleinigkeit hilft. Tobias schaut kurz drüber, dann steht es im Stammbaum.</div>`
+  h += `<div class="bt">Mitmachen</div><div class="hint">Jede Kleinigkeit hilft und steht sofort im Stammbaum.</div>`
     + `<div class="reihe"><button class="btn" type="button" id="stimmt">Angaben ergänzen</button><button class="chip" type="button" id="hinweis">Etwas schreiben</button></div>`
     + `<div class="hint">Jemand fehlt?</div><div class="reihe">` + plus.map(([k, t]) => `<button class="chip" type="button" data-als="${k}">＋ ${t}</button>`).join("") + `</div>`;
   auf(h);
@@ -121,7 +121,7 @@ function formular(p, was, als) {
   auf(`<h2>${was === "hinweis" ? "Etwas schreiben" : neu ? ALS[als] : "Angaben ergänzen"}</h2><p class="rel">${neu ? "von" : "zu"} ${esc(p.name)}</p><form id="mit">`
     + (was === "hinweis" ? "" : feld("Name", "name", neu ? "" : esc(p.name), "Vorname Nachname")
       + (neu && !/kind|partner|geschwister/.test(als) ? "" : wahl("Geschlecht", "Geschlecht", [["", "keine Angabe"], ["w", "weiblich"], ["m", "männlich"]], p && !neu ? p.sex : ""))
-      + feld("Geburtsname", "Geburtsname", w("geburtsname"), "falls anders") + feld("Geboren", "Geboren", w("geboren"), "TT.MM.JJJJ oder nur das Jahr")
+      + feld("Geburtsname", "Geburtsname", w("geburtsname"), "falls anders") + feld("Geboren", "Geboren", w("geboren"), "TT.MM.JJJJ oder nur das Jahr") + `<div class="hint">Mit dem ganzen Datum kann sich die Person hier auch selbst anmelden.</div>`
       + wahl("Lebt noch?", "st", [["", "weiß ich nicht"], ["lebt", "ja"], ["tot", "nein, verstorben"]], st === "offen" ? "" : st) + `<div id="totfeld">` + feld("Gestorben", "Gestorben", w("gestorben"), "Datum oder Jahr") + `</div>`)
     + `<label>${was === "hinweis" ? "Was weißt du?" : "Noch etwas dazu? (freiwillig)"}<textarea class="feld" name="text" maxlength="2000" placeholder="Zum Beispiel: Er hatte noch einen Bruder. Oder: Davon habe ich ein Foto."></textarea></label>`
     + `<p class="fehler" role="alert"></p><div class="reihe"><button class="btn" type="submit">Abschicken</button><button class="chip" type="button" id="zurueck">Zurück</button></div></form>`);
@@ -143,11 +143,11 @@ function formular(p, was, als) {
         const klick = (id, m) => $(id).onclick = async () => { $("#ja").disabled = $("#nein").disabled = true; try { await schick(m); } catch (er) { info.querySelector(".fehler").textContent = er.message; $("#ja").disabled = $("#nein").disabled = false; } };
         klick("#ja", a.meinst); klick("#nein", "nein"); return;
       }
-      if (a.schon || a.verbunden) {
-        const n = a.schon || a.verbunden; if (a.verbunden) { const j = await api(); tree = parse(j.inhalt); ich = tree.root; paint(true); }
-        const q = tree.by.get(n); if (q) { zeig(q); center(q); } melden(a.schon ? `${n} steht schon drin.` : `${n} war schon bekannt und ist jetzt mit dir verbunden.`); return;
+      if (a.schon || a.verbunden || a.drin) {
+        const n = a.schon || a.verbunden || a.drin; if (!a.schon) { const j = await api(); tree = parse(j.inhalt); ich = tree.root; paint(true); }
+        const q = tree.by.get(n); if (q) { zeig(q); center(q); } melden(a.schon ? `${n} steht schon drin.` : !a.verbunden ? "Danke! Ist eingetragen." : `${n} war schon bekannt und ist jetzt mit dir verbunden.`); return;
       }
-      auf(`<h2>Danke!</h2><p class="hint">Ist bei Tobias angekommen. Sobald er kurz draufgeschaut hat, steht es im Stammbaum.</p><div class="reihe"><button class="btn" type="button" id="weiter">Weiter</button></div>`);
+      auf(`<h2>Danke!</h2><p class="hint">Ist notiert. Bisher steht dort etwas anderes, deshalb schaut Tobias kurz drauf. Weiß es noch jemand aus der Familie genauso, wird es auch ohne ihn übernommen.</p><div class="reihe"><button class="btn" type="button" id="weiter">Weiter</button></div>`);
       $("#weiter").onclick = () => zeig(p);
     };
     btn.disabled = true;

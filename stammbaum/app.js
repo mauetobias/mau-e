@@ -429,7 +429,7 @@ $("#wer").onclick = () => {
 function raus() { merk("stammbaum_zugang", ""); location.reload(); }
 function tor(html) {
   document.querySelector(".wer")?.remove(); state.hidden = true;
-  const box = document.createElement("div"); box.className = "wer"; box.innerHTML = `<div class="werbox">${html}</div>`; document.body.appendChild(box); return box;
+  const box = document.createElement("div"); box.className = "wer"; box.innerHTML = `<div class="werbox">${html}<p class="seitenfuss"><a href="/stammbaum/datenschutz.html">Datenschutz</a> · <a href="/impressum.html">Impressum</a></p></div>`; document.body.appendChild(box); return box;
 }
 const datum = (n) => `<label>Dein Geburtsdatum${n}<input class="feld" name="geboren" inputmode="numeric" autocomplete="bday" placeholder="TT.MM.JJJJ" maxlength="10"></label>`;
 const zahl = (s) => { const m = String(s).trim().match(/^(\d{1,2})[.\/ -]+(\d{1,2})[.\/ -]+(\d{4})$/) || String(s).trim().match(/^(\d{2})(\d{2})(\d{4})$/); return m ? `${m[1].padStart(2, "0")}.${m[2].padStart(2, "0")}.${m[3]}` : ""; };

@@ -3,7 +3,7 @@
 // Fotos: wer sie sehen darf, entscheidet der Server (sicht und darfSehen in functions/api/familie.js). Hier wird nur angezeigt, was er schickt.
 // Die Daten kommen vom Server der Zentrale (functions/api/familie.js), hier liegen keine Personendaten.
 // Layout und Verwandtschaft kommen aus core.js, einer Kopie von stammbaum-core.js aus der Zentrale.
-import { parse, layout, life, gaps, status, age, year, genName, W, H, PAIR, ROW } from "./core.js?v=7";
+import { parse, layout, life, gaps, status, age, year, genName, W, H, PAIR, ROW } from "./core.js?v=8";
 
 const API = /^(localhost|127\.)/.test(location.hostname) ? "http://localhost:8788/api/familie" : "https://zentrale-c52.pages.dev/api/familie";
 const $ = (s) => document.querySelector(s);
@@ -100,6 +100,7 @@ function zeig(p) {
   let h = `<div class="portrait">${foto ? `<button class="bild" type="button" id="gross" aria-label="Foto groß ansehen">${kopf(p)}</button>` : `<span class="bild">${kopf(p)}</span>`}<div><h2>${esc(p.name)}</h2><p class="rel">${esc(p === ich ? "Das bist du" : p.rel || "Noch nicht verbunden")}${st === "tot" ? " · verstorben" : st === "offen" ? " · lebt? unbekannt" : ""}</p>${da && p !== ich ? `<span class="da">Ist auch hier dabei</span>` : ""}</div></div><div id="vollbild"></div>`
     + (meins ? `<p class="hint">${esc(werSieht(meins))}</p>` : "")
     + (darf || D.einladbar.includes(p.name) || (foto && p === ich) ? `<div class="reihe">${darf && (meins || !foto || p === ich) ? `<button class="${foto ? "chip" : "btn"}" type="button" data-foto="${esc(p.name)}">${meins ? "Foto und Sichtbarkeit" : "Foto hochladen"}</button>` : ""}${foto && p === ich && !meins ? `<button class="chip" type="button" id="wegfoto">Foto entfernen</button>` : ""}${D.einladbar.includes(p.name) ? `<button class="chip" type="button" data-ein="${esc(p.name)}">Einladen</button>` : ""}</div>` : "") + `<dl>`
+    + reihe("Offiziell", esc(f.offiziell))
     + reihe("Geburtsname", esc(f.geburtsname))
     + reihe("Geboren", esc(f.geboren) + (a ? ` (${a} Jahre)` : ""))
     + reihe("Gestorben", f.gestorben ? esc(/^ja$/i.test(f.gestorben) ? "Datum offen" : f.gestorben) : "")
@@ -169,7 +170,8 @@ function formular(p, was, als) {
   const st = neu ? "" : status(p);
   const wahl = (l, n, o, v) => `<label>${l}<select class="feld" name="${n}">${o.map(([k, t]) => `<option value="${k}"${k === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>`;
   auf(`<h2>${was === "hinweis" ? "Etwas schreiben" : neu ? ALS[als] : "Angaben ergänzen"}</h2><p class="rel">${neu ? "von" : "zu"} ${esc(p.name)}</p><form id="mit">`
-    + (was === "hinweis" ? "" : feld("Name", "name", neu ? "" : esc(p.name), "Vorname Nachname")
+    + (was === "hinweis" ? "" : feld("Name", "name", neu ? "" : esc(p.name), "Vorname Nachname, wie ihn alle kennen")
+      + feld("Offizieller Name", "Offiziell", w("offiziell"), "falls anders, z. B. Johann statt Hans")
       + (neu && !/kind|partner|geschwister/.test(als) ? "" : wahl("Geschlecht", "Geschlecht", [["", "keine Angabe"], ["w", "weiblich"], ["m", "männlich"]], p && !neu ? p.sex : ""))
       + feld("Geburtsname", "Geburtsname", w("geburtsname"), "falls anders") + feld("Geboren", "Geboren", w("geboren"), "TT.MM.JJJJ oder nur das Jahr") + `<div class="hint">Mit dem ganzen Datum kann sich die Person hier auch selbst anmelden.</div>`
       + wahl("Lebt noch?", "st", [["", "weiß ich nicht"], ["lebt", "ja"], ["tot", "nein, verstorben"]], st === "offen" ? "" : st) + `<div id="totfeld">` + feld("Gestorben", "Gestorben", w("gestorben"), "Datum oder Jahr") + `</div>`)
@@ -179,8 +181,8 @@ function formular(p, was, als) {
   tot(); fo.addEventListener("input", tot); $("#zurueck").onclick = () => zeig(p);
   fo.onsubmit = async (e) => {
     e.preventDefault(); msg.textContent = "";
-    const v = Object.fromEntries(new FormData(fo)), alt = { Geschlecht: neu ? "" : p.sex, Geburtsname: f.geburtsname || "", Geboren: f.geboren || "", Gestorben: f.gestorben || "" }, felder = {};
-    for (const k of ["Geschlecht", "Geburtsname", "Geboren"]) if ((v[k] || "").trim() && v[k].trim() !== alt[k]) felder[k] = v[k].trim();
+    const v = Object.fromEntries(new FormData(fo)), alt = { Geschlecht: neu ? "" : p.sex, Offiziell: f.offiziell || "", Geburtsname: f.geburtsname || "", Geboren: f.geboren || "", Gestorben: f.gestorben || "" }, felder = {};
+    for (const k of ["Geschlecht", "Offiziell", "Geburtsname", "Geboren"]) if ((v[k] || "").trim() && v[k].trim() !== alt[k]) felder[k] = v[k].trim();
     if (v.st === "tot" && (neu || st !== "tot" || (v.Gestorben.trim() && v.Gestorben.trim() !== alt.Gestorben))) felder.Gestorben = v.Gestorben.trim() || "ja";
     if (v.st === "lebt" && (neu || st !== "lebt")) felder.Lebt = "ja";
     if (neu && !v.name.trim()) { msg.textContent = "Der Name fehlt noch. Ein Vorname reicht auch."; return; }

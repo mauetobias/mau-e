@@ -332,7 +332,7 @@ function heim() {
       ${offen ? tu("t-ein", !!foto || !kann, weiter, "Hol die anderen dazu", `${D.dabei.filter((n) => n !== ich.name).length} von ${D.dabei.filter((n) => n !== ich.name).length + offen} sind schon dabei. Jeder Link geht direkt an eine Person.`) : ""}
       ${fragen ? tu("t-frag", false, frage, fragen === 1 ? "Eine Frage ist offen" : fragen + " Fragen sind offen", "Vielleicht weißt du, was uns noch fehlt.") : ""}</div>
     ${[1, 2, 3, 4, 5].map(gruppe).join("")}
-    <p class="seitenfuss">Private Familienseite. Jeder sieht nur seine direkte Familie, bei Lebenden nur das Geburtsjahr, bei Kindern gar kein Datum. Fotos sieht nur, wer vom Hochladenden dafür freigegeben ist, und Tobias als Verwalter.<br><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></p></div></div>`;
+    <p class="seitenfuss">Private Familienseite. Jeder sieht nur seine direkte Familie, bei Lebenden nur das Geburtsjahr, bei Kindern gar kein Datum. Fotos sieht nur, wer vom Hochladenden dafür freigegeben ist, und Tobias als Verwalter.<br><a href="/impressum.html">Impressum</a> · <a href="/stammbaum/datenschutz.html">Datenschutz</a></p></div></div>`;
   const h = $("#heim"); h.querySelectorAll("[data-p]").forEach((b) => b.onclick = () => zeig(tree.list[+b.dataset.p]));
   h.querySelectorAll(".mehr").forEach((b) => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); });
   const k = (id, f) => { const b = $(id); if (b) b.onclick = f; }; k("#t-foto", () => foto && !meins ? zeig(ich) : fotoTafel(ich)); k("#t-ein", () => weitersagen()); k("#t-frag", offeneFragen);

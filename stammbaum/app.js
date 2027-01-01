@@ -3,7 +3,7 @@
 // Fotos: wer sie sehen darf, entscheidet der Server (sicht und darfSehen in functions/api/familie.js). Hier wird nur angezeigt, was er schickt.
 // Die Daten kommen vom Server der Zentrale (functions/api/familie.js), hier liegen keine Personendaten.
 // Layout und Verwandtschaft kommen aus core.js, einer Kopie von stammbaum-core.js aus der Zentrale.
-import { parse, layout, life, gaps, status, age, year, genName, W, H, PAIR, ROW } from "./core.js?v=6";
+import { parse, layout, life, gaps, status, age, year, genName, W, H, PAIR, ROW } from "./core.js?v=7";
 
 const API = /^(localhost|127\.)/.test(location.hostname) ? "http://localhost:8788/api/familie" : "https://zentrale-c52.pages.dev/api/familie";
 const $ = (s) => document.querySelector(s);
@@ -114,16 +114,54 @@ function zeig(p) {
   const plus = [!p.dad && !verdeckt(p, "Vater") && ["vater", "Vater"], !p.mom && !verdeckt(p, "Mutter") && ["mutter", "Mutter"], ["partner", "Partner"], ["kind", "Kind"], (p.dad || p.mom) && ["geschwister", "Geschwister"]].filter(Boolean);
   h += `<div class="bt">Mitmachen</div><div class="hint">Jede Kleinigkeit hilft und steht sofort im Stammbaum.</div>`
     + `<div class="reihe"><button class="btn" type="button" id="stimmt">Angaben ergänzen</button><button class="chip" type="button" id="hinweis">Etwas schreiben</button></div>`
+    + (baender(p).length || D.eigene?.includes(p.name) ? `<div class="hint">Falsch eingetragen?</div><div class="reihe">${baender(p).length ? `<button class="chip" type="button" id="umh">Falsch zugeordnet</button>` : ""}${D.eigene?.includes(p.name) ? `<button class="chip" type="button" id="loesch">Person löschen</button>` : ""}</div>` : "")
     + `<div class="hint">Jemand fehlt?</div><div class="reihe">` + plus.map(([k, t]) => `<button class="chip" type="button" data-als="${k}">＋ ${t}</button>`).join("") + `</div>`;
   auf(h);
   const g = $("#gross"); if (g) g.onclick = async () => { const v = $("#vollbild"); if (v.innerHTML) { v.innerHTML = ""; return; } try { v.innerHTML = `<img class="voll" src="${(await api({ art: "fotogross", name: p.name })).bild}" alt="Foto von ${esc(p.name)}">`; } catch {} };
   const wf = $("#wegfoto"); if (wf) wf.onclick = async () => { wf.disabled = true; try { await api({ art: "fotoweg", name: p.name }); await frisch(); zeig(tree.by.get(p.name)); } catch (e) { wf.textContent = e.message; } };
   $("#stimmt").onclick = () => formular(p, "aendern");
   $("#hinweis").onclick = () => formular(p, "hinweis");
+  const um = $("#umh"), lo = $("#loesch"); if (um) um.onclick = () => zuordnung(p); if (lo) lo.onclick = () => loeschen(p);
   info.querySelectorAll("[data-als]").forEach((b) => b.onclick = () => formular(p, "neu", b.dataset.als));
 }
 
 function melden(t) { const m = document.createElement("p"); m.className = "gut"; m.setAttribute("role", "status"); m.textContent = t; (info.querySelector(".portrait") || info.querySelector("h2")).before(m); }
+/* ---------- Falsch zugeordnet: Verbindungen lösen und umhängen, selbst Angelegte löschen ---------- */
+const rolle = (q, als) => als === "vater" ? "Vater" : als === "mutter" ? "Mutter" : als === "kind" ? (q.sex === "w" ? "Tochter" : q.sex === "m" ? "Sohn" : "Kind") : als === "geschwister" ? (q.sex === "w" ? "Schwester" : q.sex === "m" ? "Bruder" : "Geschwister") : q.sex === "w" ? "Partnerin" : "Partner";
+const baender = (p) => [...(p.dad ? [["vater", p.dad]] : []), ...(p.mom ? [["mutter", p.mom]] : []), ...p.mates.map((m) => ["partner", m]), ...p.kids.map((k) => ["kind", k])];
+function zuordnung(p) {
+  const l = baender(p);
+  auf(`<h2>Wer ist falsch zugeordnet?</h2><p class="rel">bei ${esc(p.name)}</p>` + l.map(([als, q], i) => `<button class="treffer" type="button" data-b="${i}"><b>${esc(q.name)}</b><small>steht hier als ${rolle(q, als)}</small></button>`).join("")
+    + `<p class="hint">Geschwister ergeben sich aus den Eltern.</p><div class="reihe"><button class="chip" type="button" id="zurueck">Zurück</button></div>`);
+  info.querySelectorAll("[data-b]").forEach((b) => b.onclick = () => umhaengen(p, ...l[+b.dataset.b])); $("#zurueck").onclick = () => zeig(p);
+}
+async function sende(body, btn, gut) {   // schickt eine Änderung, zeigt das Ergebnis
+  btn.disabled = true;
+  try {
+    const a = await api({ art: "vorschlag", ...body });
+    if (a.drin || a.weg) { await frisch(); gut(); return; }
+    auf(`<h2>Danke!</h2><p class="hint">Ist notiert. Das hat jemand anderes eingetragen, deshalb schaut Tobias kurz drauf.</p><div class="reihe"><button class="btn" type="button" id="weiter">Weiter</button></div>`);
+    $("#weiter").onclick = () => zeig(tree.by.get(body.person));
+  } catch (er) { if (er.neu) { raus(); return; } info.querySelector(".fehler").textContent = er.message; btn.disabled = false; }
+}
+function umhaengen(p, als, q) {
+  const leute = tree.list.filter((x) => x !== q).sort((a, b) => a.name.localeCompare(b.name, "de")), tipp = (als === "vater" || als === "mutter") && p.mates.find((m) => !(als === "vater" ? m.dad : m.mom) && !verdeckt(m, als === "vater" ? "Vater" : "Mutter"));   // meistens war der Partner gemeint
+  const rollen = ["vater", "mutter", "kind", "geschwister", "partner"].filter((a) => !(a === "vater" && q.sex === "w") && !(a === "mutter" && q.sex === "m"));
+  const von = (x) => `<option value="${esc(x.name)}"${x === tipp ? " selected" : ""}>${esc(x.name)}</option>`;
+  auf(`<h2>Wo gehört ${esc(q.name)} hin?</h2><p class="rel">Bisher ${rolle(q, als)} von ${esc(p.name)}</p><form id="um"><label>${esc(q.name)} ist<select class="feld" name="zielAls">${rollen.map((a) => `<option value="${a}"${a === als ? " selected" : ""}>${rolle(q, a)}</option>`).join("")}</select></label>
+    <label>von<select class="feld" name="ziel"><option value="">Bitte wählen</option>${leute.map(von).join("")}</select></label>
+    <p class="fehler" role="alert"></p><div class="reihe"><button class="btn" type="submit">Umhängen</button><button class="chip" type="button" id="nurweg">Nur hier entfernen</button><button class="chip" type="button" id="zurueck">Zurück</button></div></form>`);
+  const fo = $("#um"), fertig = () => { const x = tree.by.get(q.name); zeig(x); center(x); melden("Danke! Ist geändert."); };
+  fo.onsubmit = (e) => { e.preventDefault(); const v = Object.fromEntries(new FormData(fo)); if (!v.ziel) { fo.querySelector(".fehler").textContent = "Zu wem gehört die Person? Sonst tipp auf „Nur hier entfernen“."; return; } if (v.ziel === p.name && v.zielAls === als) { fo.querySelector(".fehler").textContent = "So steht es schon da."; return; } sende({ was: "verbindung", person: p.name, als, zu: q.name, ziel: v.ziel, zielAls: v.zielAls }, fo.querySelector("[type=submit]"), fertig); };
+  $("#nurweg").onclick = (e) => sende({ was: "verbindung", person: p.name, als, zu: q.name }, e.currentTarget, () => { zeig(tree.by.get(p.name)); melden(`${q.name} steht hier nicht mehr. Die Person selbst bleibt erhalten.`); });
+  $("#zurueck").onclick = () => zuordnung(p);
+}
+function loeschen(p) {
+  auf(`<h2>${esc(p.name)} löschen?</h2><p class="hint">Die Person verschwindet für alle aus dem Stammbaum. Steht sie nur an der falschen Stelle, häng sie lieber um.</p><p class="fehler" role="alert"></p><div class="reihe"><button class="btn" type="button" id="ja">Löschen</button>${baender(p).length ? `<button class="chip" type="button" id="um2">Umhängen</button>` : ""}<button class="chip" type="button" id="zurueck">Zurück</button></div>`);
+  $("#ja").onclick = (e) => sende({ was: "weg", person: p.name }, e.currentTarget, () => { auf(`<h2>Gelöscht</h2><p class="hint">${esc(p.name)} steht nicht mehr im Stammbaum.</p>`); });
+  const u = $("#um2"); if (u) u.onclick = () => zuordnung(p); $("#zurueck").onclick = () => zeig(p);
+}
+
 const ALS = { vater: "Vater", mutter: "Mutter", partner: "Partner oder Partnerin", kind: "Kind", geschwister: "Bruder oder Schwester" };
 function formular(p, was, als) {
   const neu = was === "neu", f = neu ? {} : p.f, w = (k) => esc(f[k] === "ja" && k === "gestorben" ? "" : f[k]);
@@ -151,7 +189,7 @@ function formular(p, was, als) {
     const btn = fo.querySelector("[type=submit]"), schick = async (meinst) => {
       const a = await api({ art: "vorschlag", was: nurText ? "hinweis" : was, person: p.name, als, name: v.name, felder, text: v.text, meinst });
       if (a.meinst) {   // anders geschrieben, aber bekannt
-        auf(`<h2>Meintest du ${esc(a.meinst)}?</h2><p class="hint">Du hast „${esc(v.name.trim())}“ geschrieben. ${esc(a.meinst)} steht schon im Stammbaum.</p><p class="fehler" role="alert"></p><div class="reihe"><button class="btn" type="button" id="ja">Ja, genau</button><button class="chip" type="button" id="nein">Nein, jemand anderes</button></div>`);
+        auf(`<h2>Meintest du ${esc(a.meinst)}?</h2><p class="hint">${a.meinst === v.name.trim() ? "" : `Du hast „${esc(v.name.trim())}“ geschrieben. `}${esc(a.meinst)} steht schon im Stammbaum und wird dann nur verbunden.</p><p class="fehler" role="alert"></p><div class="reihe"><button class="btn" type="button" id="ja">Ja, genau</button><button class="chip" type="button" id="nein">Nein, jemand anderes</button></div>`);
         const klick = (id, m) => $(id).onclick = async () => { $("#ja").disabled = $("#nein").disabled = true; try { await schick(m); } catch (er) { info.querySelector(".fehler").textContent = er.message; $("#ja").disabled = $("#nein").disabled = false; } };
         klick("#ja", a.meinst); klick("#nein", "nein"); return;
       }

@@ -266,6 +266,7 @@ export function umfeld(ich) {
   for (const p of [...S]) for (const m of p.mates) S.add(m);
   for (const m of ich.mates) {
     hoch(m); runter(m, 9);
+    for (const e of [m.dad, m.mom]) if (e) for (const x of e.mates) S.add(x);   // auch wenn jemand nicht als Elternteil eingetragen ist
     for (const g of geschwister(m)) { S.add(g); for (const x of g.mates) S.add(x); for (const k of g.kids) S.add(k); }
   }
   return S;

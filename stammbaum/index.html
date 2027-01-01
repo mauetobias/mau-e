@@ -2,18 +2,32 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f4eee2" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#161b18" media="(prefers-color-scheme:dark)">
+<meta property="og:title" content="Familie Maué">
+<meta property="og:description" content="Unsere private Familienseite. Schau, wer alles zu dir gehört.">
 <title>Familie Maué</title>
-<link rel="stylesheet" href="stil.css?v=4">
+<link rel="stylesheet" href="stil.css?v=5">
 </head>
 <body>
 <header class="head">
   <h1>Familie <span class="ak">Maué</span></h1>
+  <nav class="tabs" id="tabs" hidden aria-label="Ansicht">
+    <button type="button" data-tab="heim" aria-pressed="true">Meine Familie</button>
+    <button type="button" data-tab="baum" aria-pressed="false">Stammbaum</button>
+  </nav>
   <span class="grow"></span>
-  <div class="tools" id="tools" hidden>
-    <button class="chip ich" id="wer" type="button">Du</button>
+  <button class="ichknopf" id="wer" type="button" hidden aria-label="Dein Profil"></button>
+</header>
+<p id="state">Lade …</p>
+
+<main class="heim" id="heim" hidden></main>
+
+<section class="baum" id="baum" hidden>
+  <div class="tools" id="tools">
     <button class="chip" id="linie" type="button" aria-pressed="false">Nur direkte Linie</button>
     <button class="chip" id="alt" type="button" aria-pressed="true" hidden></button>
     <span class="zoomg">
@@ -23,17 +37,17 @@
       <button class="chip" id="plus" type="button" aria-label="Größer">＋</button>
     </span>
   </div>
-</header>
-<div class="key" id="keyrow" hidden></div>
-<p id="state" style="padding:0 20px;color:var(--muted)">Lade …</p>
-<div class="stage" id="stage" hidden>
-  <div class="view" id="view" tabindex="0">
-    <div id="size"><div id="bands"></div><div id="canvas"></div></div>
+  <div class="key" id="keyrow"></div>
+  <div class="stage" id="stage">
+    <div class="view" id="view" tabindex="0" aria-label="Stammbaum">
+      <div id="size"><div id="bands"></div><div id="canvas"></div></div>
+    </div>
+    <div class="gens" id="gens"></div>
   </div>
-  <div class="gens" id="gens"></div>
-  <aside class="info" id="info" hidden></aside>
-</div>
-<div class="fuss" id="fuss"></div>
-<script type="module" src="app.js?v=4"></script>
+</section>
+
+<div class="schleier" id="schleier" hidden></div>
+<aside class="info" id="info" hidden aria-live="polite"></aside>
+<script type="module" src="app.js?v=5"></script>
 </body>
 </html>

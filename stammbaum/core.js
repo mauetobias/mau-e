@@ -270,3 +270,20 @@ export function umfeld(ich) {
   }
   return S;
 }
+
+/**
+ * Verwandtschaftsgrad aus Sicht von `ich`, gezählt wie üblich: Eltern und Kinder 1, Geschwister und Großeltern 2, Onkel, Tanten, Nichten und Neffen 3, Cousins 4.
+ * Der eigene Partner zählt als 1, Angeheiratete wie die Person, zu der sie gehören. Gilt in beide Richtungen gleich.
+ */
+export function grade(ich) {
+  const blut = (p) => {
+    const m = new Map(), hoch = new Map([[p, 0]]), q = [p];
+    while (q.length) { const x = q.shift(); for (const e of [x.dad, x.mom]) if (e && !hoch.has(e)) { hoch.set(e, hoch.get(x) + 1); q.push(e); } }
+    for (const [v, n] of hoch) { const r = [[v, n]], da = new Set([v]); while (r.length) { const [x, d] = r.shift(); if (!(m.get(x) <= d)) m.set(x, d); for (const k of x.kids) if (!da.has(k)) { da.add(k); r.push([k, d + 1]); } } }
+    return m;
+  };
+  const G = new Map(), setz = (p, d) => { if (!(G.get(p) <= d)) G.set(p, d); };
+  for (const [p, d] of blut(ich)) { setz(p, d); for (const m of p.mates) setz(m, Math.max(1, d)); }
+  for (const m of ich.mates) for (const [p, d] of blut(m)) { setz(p, Math.max(1, d)); for (const x of p.mates) setz(x, Math.max(1, d)); }
+  G.set(ich, 0); return G;
+}

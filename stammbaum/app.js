@@ -3,7 +3,7 @@
 // Fotos: wer sie sehen darf, entscheidet der Server (sicht und darfSehen in functions/api/familie.js). Hier wird nur angezeigt, was er schickt.
 // Die Daten kommen vom Server der Zentrale (functions/api/familie.js), hier liegen keine Personendaten.
 // Layout und Verwandtschaft kommen aus core.js, einer Kopie von stammbaum-core.js aus der Zentrale.
-import { parse, layout, life, gaps, status, age, year, genName, W, H, PAIR, ROW } from "./core.js?v=5";
+import { parse, layout, life, gaps, status, age, year, genName, W, H, PAIR, ROW } from "./core.js?v=6";
 
 const API = /^(localhost|127\.)/.test(location.hostname) ? "http://localhost:8788/api/familie" : "https://zentrale-c52.pages.dev/api/familie";
 const $ = (s) => document.querySelector(s);
@@ -297,6 +297,8 @@ function heim() {
   h.querySelectorAll(".mehr").forEach((b) => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); });
   const k = (id, f) => { const b = $(id); if (b) b.onclick = f; }; k("#t-foto", () => foto && !meins ? zeig(ich) : fotoTafel(ich)); k("#t-ein", () => weitersagen()); k("#t-frag", offeneFragen);
   $("#wer").innerHTML = kopf(ich); $("#wer").hidden = false;
+  const w = ich.name.replace(/\(.*?\)/g, "").trim().split(/\s+/), nach = w.length > 1 ? w[w.length - 1] : "";   // oben steht der eigene Nachname: Jana liest „Familie Keller“
+  $("#titel").innerHTML = nach ? `Familie <span class="ak">${esc(nach)}</span>` : 'Deine <span class="ak">Familie</span>'; document.title = nach ? "Familie " + nach : "Deine Familie";
 }
 const offeneFragen = () => offen();
 let gezeichnet = false;
